@@ -576,6 +576,42 @@ if (contactForm) {
 
 // Add smooth scrolling and animations
 document.addEventListener('DOMContentLoaded', function() {
+    // Initialize AOS (Animate On Scroll)
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out-quart',
+            once: false,
+            mirror: true
+        });
+    }
+
+    // Animate counters on home page
+    const countersTriggered = false;
+    const triggerCounters = () => {
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const endValue = parseInt(counter.innerText);
+            let startValue = 0;
+            const duration = 2000;
+            const increment = endValue / (duration / 16);
+
+            const updateCounter = () => {
+                startValue += increment;
+                if (startValue < endValue) {
+                    counter.innerText = Math.floor(startValue) + '+';
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.innerText = endValue + '+';
+                }
+            };
+            updateCounter();
+        });
+    };
+
+    // Trigger counters when page loads
+    setTimeout(triggerCounters, 500);
+
     // Check if user is already logged in
     updateAuthUI();
 
@@ -595,24 +631,57 @@ document.addEventListener('DOMContentLoaded', function() {
     loadEvents();
     loadWorkshops();
     loadClubs();
+
+    // Add ripple effect to all buttons
+    addRippleEffect();
+
+    // Intersection Observer for scroll animations
+    observeElements();
 });
 
-// Add keyboard navigation
-document.addEventListener('keydown', function(e) {
-    if (e.altKey) {
-        const navItems = document.querySelectorAll('.nav-item');
-        const currentActive = document.querySelector('.nav-item.active');
-        let currentIndex = Array.from(navItems).indexOf(currentActive);
-        
-        if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            currentIndex = (currentIndex + 1) % navItems.length;
-            navItems[currentIndex].click();
-        } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            currentIndex = (currentIndex - 1 + navItems.length) % navItems.length;
-            navItems[currentIndex].click();
-        }
+// Add ripple effect to buttons
+function addRippleEffect() {
+    const buttons = document.querySelectorAll('.btn-primary, .btn-secondary');
+    buttons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+}
+
+// Observe elements for scroll animations
+function observeElements() {
+    const elementObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+                elementObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.event-card, .club-card, .education-card, .workshop-card, .gallery-item').forEach(el => {
+        elementObserver.observe(el);
+    });
+}
+
+// Page transition animations
+document.addEventListener('DOMContentLoaded', function() {
+    const mainContent = document.querySelector('.main-content');
+    if (mainContent) {
+        mainContent.style.animation = 'slideInUp 0.6s ease-out';
     }
 });
 

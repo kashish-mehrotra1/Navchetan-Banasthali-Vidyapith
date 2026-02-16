@@ -6,6 +6,7 @@
     <title>Banasthali College Events</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 </head>
 <body>
     <div class="container">
@@ -60,19 +61,19 @@
                 <div class="content">
                     <h2>📢 Upcoming Events</h2>
                     <div class="events-preview">
-                        <div class="event-card">
+                        <div class="event-card" data-aos="fade-up" data-aos-delay="0">
                             <img src="pictures/music.jpg" alt="Music Festival">
                             <h3>Annual Music Festival</h3>
                             <p><i class="fas fa-calendar"></i> February 28, 2026</p>
                             <p>Join us for a spectacular evening of music performances by talented students.</p>
                         </div>
-                        <div class="event-card">
+                        <div class="event-card" data-aos="fade-up" data-aos-delay="100">
                             <img src="pictures/tech.jpeg" alt="Tech Summit">
                             <h3>Tech Innovation Summit</h3>
                             <p><i class="fas fa-calendar"></i> March 15, 2026</p>
                             <p>Explore cutting-edge technologies and showcase your innovations with peers.</p>
                         </div>
-                        <div class="event-card">
+                        <div class="event-card" data-aos="fade-up" data-aos-delay="200">
                             <img src="pictures/p3.jpeg" alt="Sports Day">
                             <h3>College Sports Day</h3>
                             <p><i class="fas fa-calendar"></i> March 22, 2026</p>
@@ -80,16 +81,16 @@
                         </div>
                     </div>
                     <div class="quick-stats">
-                        <div class="stat-box">
-                            <h3>50+</h3>
+                        <div class="stat-box" data-aos="zoom-in" data-aos-delay="0">
+                            <h3 class="counter">50</h3>
                             <p>Events Annually</p>
                         </div>
-                        <div class="stat-box">
-                            <h3>25+</h3>
+                        <div class="stat-box" data-aos="zoom-in" data-aos-delay="100">
+                            <h3 class="counter">25</h3>
                             <p>Active Clubs</p>
                         </div>
-                        <div class="stat-box">
-                            <h3>5000+</h3>
+                        <div class="stat-box" data-aos="zoom-in" data-aos-delay="200">
+                            <h3 class="counter">5000</h3>
                             <p>Participants</p>
                         </div>
                     </div>
@@ -113,7 +114,7 @@
                         <button class="filter-btn" onclick="filterEvents('past', event)">Past</button>
                     </div>
                     <div class="events-grid">
-                        <div class="event-item upcoming">
+                        <div class="event-item upcoming" data-aos="fade-up">
                             <img src="pictures/deb.jpeg" alt="Debate Competition">
                             <h3>Debate Championship</h3>
                             <p><i class="fas fa-map-marker-alt"></i> Seminar Hall A</p>
@@ -121,7 +122,7 @@
                             <p>National level debate competition with amazing prizes.</p>
                             <span class="badge upcoming-badge">Upcoming</span>
                         </div>
-                        <div class="event-item ongoing">
+                        <div class="event-item ongoing" data-aos="fade-up">
                             <img src="pictures/art.jpg" alt="Art Exhibition">
                             <h3>Art & Design Exhibition</h3>
                             <p><i class="fas fa-map-marker-alt"></i> Art Block</p>
@@ -129,7 +130,7 @@
                             <p>Showcase student artworks from various mediums and styles.</p>
                             <span class="badge ongoing-badge">Ongoing</span>
                         </div>
-                        <div class="event-item upcoming">
+                        <div class="event-item upcoming" data-aos="fade-up">
                             <img src="pictures/p3.jpeg" alt="Sports Meet">
                             <h3>Inter-Departmental Sports Meet</h3>
                             <p><i class="fas fa-map-marker-alt"></i> Sports Ground</p>
@@ -137,7 +138,7 @@
                             <p>Compete in various sports and win exciting prizes.</p>
                             <span class="badge upcoming-badge">Upcoming</span>
                         </div>
-                        <div class="event-item past">
+                        <div class="event-item past" data-aos="fade-up">
                             <img src="pictures/adm.jpeg" alt="Orientation">
                             <h3>Freshers Orientation</h3>
                             <p><i class="fas fa-map-marker-alt"></i> Main Campus</p>
@@ -145,7 +146,7 @@
                             <p>Welcome ceremony for new batch of students.</p>
                             <span class="badge past-badge">Past</span>
                         </div>
-                        <div class="event-item upcoming">
+                        <div class="event-item upcoming" data-aos="fade-up">
                             <img src="pictures/dance.jpgī" alt="Dance Performance">
                             <h3>Cultural Dance Night</h3>
                             <p><i class="fas fa-map-marker-alt"></i> Auditorium</p>
@@ -153,7 +154,7 @@
                             <p>Mesmerizing performances by student dance groups.</p>
                             <span class="badge upcoming-badge">Upcoming</span>
                         </div>
-                        <div class="event-item past">
+                        <div class="event-item past" data-aos="fade-up">
                             <img src="https://images.unsplash.com/photo-1503069107399-f01a095fb1d2?w=400&h=250&fit=crop" alt="Science Fair">
                             <h3>Science Innovation Fair</h3>
                             <p><i class="fas fa-map-marker-alt"></i> Science Block</p>
@@ -176,7 +177,7 @@
                 </div>
                 <div class="content">
                     <div class="clubs-grid">
-                        <div class="club-card">
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600">
                             <img src="pics/m.jpg" alt="Music Club">
                             <h3>🎵 Music Club</h3>
                             <p><strong>Meeting Time:</strong> Every Wednesday, 5 PM</p>
@@ -184,7 +185,7 @@
                             <p>A platform for musicians to perform, collaborate, and celebrate music in all its forms.</p>
                             <button class="btn-secondary" onclick="alert('Join Music Club - Contact: musicclub@college.edu')">Learn More</button>
                         </div>
-                        <div class="club-card" onclick="showClubCover('dance')" style="cursor: pointer;">
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="100" onclick="showClubCover('dance')" style="cursor: pointer;">
                             <img src="pics/d.jpg" alt="Dance Club">
                             <h3>💃 Dance Club</h3>
                             <p><strong>Meeting Time:</strong> Monday & Thursday, 6 PM</p>
@@ -192,7 +193,7 @@
                             <p>Contemporary, classical, and cultural dance forms for enthusiasts of all levels.</p>
                             <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Dance Club - Contact: dance@college.edu')">Learn More</button>
                         </div>
-                        <div class="club-card" onclick="showClubCover('literary')" style="cursor: pointer;">
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="200" onclick="showClubCover('literary')" style="cursor: pointer;">
                             <img src="pics/l.jpg" alt="Literary Club">
                             <h3>📖 Literary Club</h3>
                             <p><strong>Meeting Time:</strong> Tuesday & Friday, 4 PM</p>
@@ -200,7 +201,7 @@
                             <p>For writers, poets, and literature enthusiasts to share and celebrate the written word.</p>
                             <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Literary Club - Contact: literary@college.edu')">Learn More</button>
                         </div>
-                        <div class="club-card">
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="300">
                             <img src="pics/t.jpg" alt="Tech Club">
                             <h3>💻 Tech & Innovation Club</h3>
                             <p><strong>Meeting Time:</strong> Saturday, 2 PM</p>
@@ -208,7 +209,7 @@
                             <p>Cutting-edge technology, coding competitions, and innovative project development.</p>
                             <button class="btn-secondary" onclick="alert('Join Tech Club - Contact: techclub@college.edu')">Learn More</button>
                         </div>
-                        <div class="club-card" onclick="showClubCover('sports')" style="cursor: pointer;">
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="400" onclick="showClubCover('sports')" style="cursor: pointer;">
                             <img src="pics/s.jpg" alt="Sports Club">
                             <h3>⚽ Sports Club</h3>
                             <p><strong>Meeting Time:</strong> Daily, 6 PM</p>
@@ -216,7 +217,7 @@
                             <p>Various sports activities including cricket, football, volleyball, and badminton.</p>
                             <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Sports Club - Contact: sports@college.edu')">Learn More</button>
                         </div>
-                        <div class="club-card">
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="500">
                             <img src="pics/cl.jpg" alt="Cultural Club">
                             <h3>🌍 Cultural Club</h3>
                             <p><strong>Meeting Time:</strong> Sunday, 3 PM</p>
@@ -239,7 +240,7 @@
                 </div>
                 <div class="content">
                     <div class="education-grid">
-                        <div class="education-card">
+                        <div class="education-card" data-aos="zoom-in" data-aos-delay="0">
                             <div class="education-icon">🎨</div>
                             <h3>Aesthetic Education</h3>
                             <p>Cultivating artistic sensibilities through visual arts, music, dance, and creative expression programs.</p>
@@ -250,7 +251,7 @@
                                 <li>Photography classes</li>
                             </ul>
                         </div>
-                        <div class="education-card">
+                        <div class="education-card" data-aos="zoom-in" data-aos-delay="100">
                             <div class="education-icon">💪</div>
                             <h3>Physical Education</h3>
                             <p>Building strong bodies and healthy habits through sports, fitness, and wellness programs.</p>
@@ -261,7 +262,7 @@
                                 <li>Wellness seminars</li>
                             </ul>
                         </div>
-                        <div class="education-card">
+                        <div class="education-card" data-aos="zoom-in" data-aos-delay="200">
                             <div class="education-icon">❤️</div>
                             <h3>Moral Education</h3>
                             <p>Developing character and ethical values through seminars, motivational talks, and volunteering.</p>
@@ -272,7 +273,7 @@
                                 <li>Character development classes</li>
                             </ul>
                         </div>
-                        <div class="education-card">
+                        <div class="education-card" data-aos="zoom-in" data-aos-delay="300">
                             <div class="education-icon">🔬</div>
                             <h3>Practical Education</h3>
                             <p>Hands-on learning through internships, projects, lab work, and industry collaborations.</p>
@@ -283,7 +284,7 @@
                                 <li>Industry partnerships</li>
                             </ul>
                         </div>
-                        <div class="education-card">
+                        <div class="education-card" data-aos="zoom-in" data-aos-delay="400">
                             <div class="education-icon">🧠</div>
                             <h3>Intellectual Education</h3>
                             <p>Fostering critical thinking and academic excellence through seminars, research, and knowledge sessions.</p>
@@ -309,7 +310,7 @@
                 </div>
                 <div class="content">
                     <div class="workshops-list">
-                        <div class="workshop-card">
+                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="0">
                             <div class="workshop-header">
                                 <h3>Web Development Bootcamp</h3>
                                 <span class="badge upcoming-badge">Upcoming</span>
@@ -322,7 +323,7 @@
                                 <p><strong>Description:</strong> Learn modern web development with HTML, CSS, JavaScript, and React.</p>
                             </div>
                         </div>
-                        <div class="workshop-card">
+                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="100">
                             <div class="workshop-header">
                                 <h3>Data Science Fundamentals</h3>
                                 <span class="badge ongoing-badge">Ongoing</span>
@@ -335,7 +336,7 @@
                                 <p><strong>Description:</strong> Master Python, Data analysis, visualization, and machine learning basics.</p>
                             </div>
                         </div>
-                        <div class="workshop-card">
+                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="200">
                             <div class="workshop-header">
                                 <h3>Digital Marketing Masterclass</h3>
                                 <span class="badge upcoming-badge">Upcoming</span>
@@ -348,7 +349,7 @@
                                 <p><strong>Description:</strong> Social media marketing, SEO, content strategy, and brand building techniques.</p>
                             </div>
                         </div>
-                        <div class="workshop-card">
+                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="300">
                             <div class="workshop-header">
                                 <h3>AI and Machine Learning</h3>
                                 <span class="badge upcoming-badge">Upcoming</span>
@@ -361,7 +362,7 @@
                                 <p><strong>Description:</strong> Introduction to AI, neural networks, deep learning, and practical ML projects.</p>
                             </div>
                         </div>
-                        <div class="workshop-card">
+                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="400">
                             <div class="workshop-header">
                                 <h3>Creative Writing Workshop</h3>
                                 <span class="badge upcoming-badge">Upcoming</span>
@@ -389,55 +390,55 @@
                 </div>
                 <div class="content">
                     <div class="gallery-grid">
-                        <div class="gallery-item">
+                        <div class="gallery-item" data-aos="zoom-in">
                             <img src="images/c0.jpeg" alt="Event 1">
                             <div class="gallery-overlay">
                                 <p>Annual Sports Day - 2025</p>
                             </div>
                         </div>
-                        <div class="gallery-item">
+                        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="50">
                             <img src="images/c3.jpeg" alt="Event 2">
                             <div class="gallery-overlay">
                                 <p>Cultural Dance Night - 2025</p>
                             </div>
                         </div>
-                        <div class="gallery-item">
+                        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
                             <img src="images/c4.jpeg" alt="Event 3">
                             <div class="gallery-overlay">
                                 <p>Debate Championship - 2025</p>
                             </div>
                         </div>
-                        <div class="gallery-item">
+                        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="150">
                             <img src="images/c5.jpeg" alt="Event 4">
                             <div class="gallery-overlay">
                                 <p>Tech Summit Opening - 2025</p>
                             </div>
                         </div>
-                        <div class="gallery-item">
+                        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
                             <img src="images/c6.jpeg" alt="Event 5">
                             <div class="gallery-overlay">
                                 <p>Art Exhibition - 2025</p>
                             </div>
                         </div>
-                        <div class="gallery-item">
+                        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="250">
                             <img src="images/c7.jpeg" alt="Event 6">
                             <div class="gallery-overlay">
                                 <p>Music Performance - 2025</p>
                             </div>
                         </div>
-                        <div class="gallery-item">
+                        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
                             <img src="images/c8.jpeg" alt="Event 7">
                             <div class="gallery-overlay">
                                 <p>Science Fair - 2025</p>
                             </div>
                         </div>
-                        <div class="gallery-item">
+                        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="350">
                             <img src="images/c9.jpeg" alt="Event 8">
                             <div class="gallery-overlay">
                                 <p>Freshers Welcome - 2025</p>
                             </div>
                         </div>
-                        <div class="gallery-item">
+                        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
                             <img src="images/campus.jpeg" alt="Event 9">
                             <div class="gallery-overlay">
                                 <p>Awards Ceremony - 2025</p>
@@ -692,6 +693,7 @@
         </main>
     </div>
 
-    <script src="script.js"></script>
+                    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+                    <script src="script.js"></script>
 </body>
 </html>
