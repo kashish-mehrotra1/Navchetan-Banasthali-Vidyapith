@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banasthali College Events</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎓 NavChetan</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#" class="nav-item" data-page="events">
+                    <i class="fas fa-calendar-alt"></i> Events
+                </a>
+                <a href="#" class="nav-item" data-page="clubs">
+                    <i class="fas fa-users"></i> Clubs & Communities
+                </a>
+                <a href="#" class="nav-item" data-page="education">
+                    <i class="fas fa-graduation-cap"></i> Five Fold Education
+                </a>
+                <a href="#" class="nav-item" data-page="workshops">
+                    <i class="fas fa-chalkboard"></i> Sessions & Workshops
+                </a>
+                <a href="#" class="nav-item" data-page="gallery">
+                    <i class="fas fa-images"></i> Gallery
+                </a>
+                <a href="#" class="nav-item" data-page="about">
+                    <i class="fas fa-info-circle"></i> About College
+                </a>
+                <a href="#" class="nav-item" data-page="contact">
+                    <i class="fas fa-envelope"></i> Contact
+                </a>
+                <a href="#" class="nav-item" data-page="privacy">
+                    <i class="fas fa-lock"></i> Privacy & Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <section id="home" class="page active">
+                <div class="header-banner">
+                    <img src="pictures/p6.jpeg
+                    " alt="College Events">
+                    <div class="banner-overlay">
+                        <h1>Welcome to Banasthali College Events</h1>
+                        <p>Your gateway to all college activities and happenings</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <h2>📢 Upcoming Events</h2>
+                    <div class="events-preview">
+                        <div class="event-card">
+                            <img src="pictures/music.jpg" alt="Music Festival">
+                            <h3>Annual Music Festival</h3>
+                            <p><i class="fas fa-calendar"></i> February 28, 2026</p>
+                            <p>Join us for a spectacular evening of music performances by talented students.</p>
+                        </div>
+                        <div class="event-card">
+                            <img src="pictures/tech.jpeg" alt="Tech Summit">
+                            <h3>Tech Innovation Summit</h3>
+                            <p><i class="fas fa-calendar"></i> March 15, 2026</p>
+                            <p>Explore cutting-edge technologies and showcase your innovations with peers.</p>
+                        </div>
+                        <div class="event-card">
+                            <img src="pictures/p3.jpeg" alt="Sports Day">
+                            <h3>College Sports Day</h3>
+                            <p><i class="fas fa-calendar"></i> March 22, 2026</p>
+                            <p>Celebrate athleticism and sportsmanship in our annual sports extravaganza.</p>
+                        </div>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="stat-box">
+                            <h3>50+</h3>
+                            <p>Events Annually</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>25+</h3>
+                            <p>Active Clubs</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>5000+</h3>
+                            <p>Participants</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events Page -->
+            <section id="events" class="page">
+                <div class="header-banner">
+                    <img src="pictures/events.jpeg" alt="Events">
+                    <div class="banner-overlay">
+                        <h1>College Events</h1>
+                        <p>Browse upcoming, ongoing, and past events</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterEvents('all', event)">All Events</button>
+                        <button class="filter-btn" onclick="filterEvents('upcoming', event)">Upcoming</button>
+                        <button class="filter-btn" onclick="filterEvents('ongoing', event)">Ongoing</button>
+                        <button class="filter-btn" onclick="filterEvents('past', event)">Past</button>
+                    </div>
+                    <div class="events-grid">
+                        <div class="event-item upcoming">
+                            <img src="pictures/deb.jpeg" alt="Debate Competition">
+                            <h3>Debate Championship</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Seminar Hall A</p>
+                            <p><i class="fas fa-calendar"></i> March 10, 2026</p>
+                            <p>National level debate competition with amazing prizes.</p>
+                            <span class="badge upcoming-badge">Upcoming</span>
+                        </div>
+                        <div class="event-item ongoing">
+                            <img src="pictures/art.jpg" alt="Art Exhibition">
+                            <h3>Art & Design Exhibition</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Art Block</p>
+                            <p><i class="fas fa-calendar"></i> Feb 14 - Feb 28, 2026</p>
+                            <p>Showcase student artworks from various mediums and styles.</p>
+                            <span class="badge ongoing-badge">Ongoing</span>
+                        </div>
+                        <div class="event-item upcoming">
+                            <img src="pictures/p3.jpeg" alt="Sports Meet">
+                            <h3>Inter-Departmental Sports Meet</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Sports Ground</p>
+                            <p><i class="fas fa-calendar"></i> April 5, 2026</p>
+                            <p>Compete in various sports and win exciting prizes.</p>
+                            <span class="badge upcoming-badge">Upcoming</span>
+                        </div>
+                        <div class="event-item past">
+                            <img src="pictures/adm.jpeg" alt="Orientation">
+                            <h3>Freshers Orientation</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Main Campus</p>
+                            <p><i class="fas fa-calendar"></i> August 15, 2025</p>
+                            <p>Welcome ceremony for new batch of students.</p>
+                            <span class="badge past-badge">Past</span>
+                        </div>
+                        <div class="event-item upcoming">
+                            <img src="pictures/dance.jpgī" alt="Dance Performance">
+                            <h3>Cultural Dance Night</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Auditorium</p>
+                            <p><i class="fas fa-calendar"></i> March 20, 2026</p>
+                            <p>Mesmerizing performances by student dance groups.</p>
+                            <span class="badge upcoming-badge">Upcoming</span>
+                        </div>
+                        <div class="event-item past">
+                            <img src="https://images.unsplash.com/photo-1503069107399-f01a095fb1d2?w=400&h=250&fit=crop" alt="Science Fair">
+                            <h3>Science Innovation Fair</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Science Block</p>
+                            <p><i class="fas fa-calendar"></i> January 30, 2026</p>
+                            <p>Students showcased innovative scientific projects.</p>
+                            <span class="badge past-badge">Past</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clubs & Communities -->
+            <section id="clubs" class="page">
+                <div class="header-banner">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop" alt="Clubs">
+                    <div class="banner-overlay">
+                        <h1>Clubs & Communities</h1>
+                        <p>Explore our diverse student organizations</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="clubs-grid">
+                        <div class="club-card">
+                            <img src="pics/m.jpg" alt="Music Club">
+                            <h3>🎵 Music Club</h3>
+                            <p><strong>Meeting Time:</strong> Every Wednesday, 5 PM</p>
+                            <p><strong>Venue:</strong> Music Studio</p>
+                            <p>A platform for musicians to perform, collaborate, and celebrate music in all its forms.</p>
+                            <button class="btn-secondary" onclick="alert('Join Music Club - Contact: musicclub@college.edu')">Learn More</button>
+                        </div>
+                        <div class="club-card" onclick="showClubCover('dance')" style="cursor: pointer;">
+                            <img src="pics/d.jpg" alt="Dance Club">
+                            <h3>💃 Dance Club</h3>
+                            <p><strong>Meeting Time:</strong> Monday & Thursday, 6 PM</p>
+                            <p><strong>Venue:</strong> Dance Hall</p>
+                            <p>Contemporary, classical, and cultural dance forms for enthusiasts of all levels.</p>
+                            <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Dance Club - Contact: dance@college.edu')">Learn More</button>
+                        </div>
+                        <div class="club-card" onclick="showClubCover('literary')" style="cursor: pointer;">
+                            <img src="pics/l.jpg" alt="Literary Club">
+                            <h3>📖 Literary Club</h3>
+                            <p><strong>Meeting Time:</strong> Tuesday & Friday, 4 PM</p>
+                            <p><strong>Venue:</strong> Auditorium</p>
+                            <p>For writers, poets, and literature enthusiasts to share and celebrate the written word.</p>
+                            <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Literary Club - Contact: literary@college.edu')">Learn More</button>
+                        </div>
+                        <div class="club-card">
+                            <img src="pics/t.jpg" alt="Tech Club">
+                            <h3>💻 Tech & Innovation Club</h3>
+                            <p><strong>Meeting Time:</strong> Saturday, 2 PM</p>
+                            <p><strong>Venue:</strong> Computer Lab</p>
+                            <p>Cutting-edge technology, coding competitions, and innovative project development.</p>
+                            <button class="btn-secondary" onclick="alert('Join Tech Club - Contact: techclub@college.edu')">Learn More</button>
+                        </div>
+                        <div class="club-card" onclick="showClubCover('sports')" style="cursor: pointer;">
+                            <img src="pics/s.jpg" alt="Sports Club">
+                            <h3>⚽ Sports Club</h3>
+                            <p><strong>Meeting Time:</strong> Daily, 6 PM</p>
+                            <p><strong>Venue:</strong> Sports Ground</p>
+                            <p>Various sports activities including cricket, football, volleyball, and badminton.</p>
+                            <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Sports Club - Contact: sports@college.edu')">Learn More</button>
+                        </div>
+                        <div class="club-card">
+                            <img src="pics/cl.jpg" alt="Cultural Club">
+                            <h3>🌍 Cultural Club</h3>
+                            <p><strong>Meeting Time:</strong> Sunday, 3 PM</p>
+                            <p><strong>Venue:</strong> Cultural Center</p>
+                            <p>Celebrating diverse cultures through festivals, shows, and cultural exchanges.</p>
+                            <button class="btn-secondary" onclick="alert('Join Cultural Club - Contact: cultural@college.edu')">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Five Fold Education -->
+            <section id="education" class="page">
+                <div class="header-banner">
+                    <img src="pictures/p2.jpeg" alt="Education">
+                    <div class="banner-overlay">
+                        <h1>Five Fold Education</h1>
+                        <p>Holistic development through diverse learning pillars</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="education-grid">
+                        <div class="education-card">
+                            <div class="education-icon">🎨</div>
+                            <h3>Aesthetic Education</h3>
+                            <p>Cultivating artistic sensibilities through visual arts, music, dance, and creative expression programs.</p>
+                            <ul>
+                                <li>Art workshops and exhibitions</li>
+                                <li>Music and dance programs</li>
+                                <li>Creative design courses</li>
+                                <li>Photography classes</li>
+                            </ul>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-icon">💪</div>
+                            <h3>Physical Education</h3>
+                            <p>Building strong bodies and healthy habits through sports, fitness, and wellness programs.</p>
+                            <ul>
+                                <li>Sports training and coaching</li>
+                                <li>Fitness and yoga classes</li>
+                                <li>Inter-departmental competitions</li>
+                                <li>Wellness seminars</li>
+                            </ul>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-icon">❤️</div>
+                            <h3>Moral Education</h3>
+                            <p>Developing character and ethical values through seminars, motivational talks, and volunteering.</p>
+                            <ul>
+                                <li>Ethics and values seminars</li>
+                                <li>Community service programs</li>
+                                <li>Leadership workshops</li>
+                                <li>Character development classes</li>
+                            </ul>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-icon">🔬</div>
+                            <h3>Practical Education</h3>
+                            <p>Hands-on learning through internships, projects, lab work, and industry collaborations.</p>
+                            <ul>
+                                <li>Internship programs</li>
+                                <li>Project-based learning</li>
+                                <li>Laboratory work</li>
+                                <li>Industry partnerships</li>
+                            </ul>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-icon">🧠</div>
+                            <h3>Intellectual Education</h3>
+                            <p>Fostering critical thinking and academic excellence through seminars, research, and knowledge sessions.</p>
+                            <ul>
+                                <li>Research opportunities</li>
+                                <li>Guest lectures by experts</li>
+                                <li>Academic competitions</li>
+                                <li>Study groups and mentorship</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sessions & Workshops -->
+            <section id="workshops" class="page">
+                <div class="header-banner">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop" alt="Workshops">
+                    <div class="banner-overlay">
+                        <h1>Sessions & Workshops</h1>
+                        <p>Enhance your skills with our expert-led programs</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="workshops-list">
+                        <div class="workshop-card">
+                            <div class="workshop-header">
+                                <h3>Web Development Bootcamp</h3>
+                                <span class="badge upcoming-badge">Upcoming</span>
+                            </div>
+                            <div class="workshop-details">
+                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> March 5-9, 2026</p>
+                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> 2:00 PM - 5:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Computer Lab 1</p>
+                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> Prof. Rajesh Kumar</p>
+                                <p><strong>Description:</strong> Learn modern web development with HTML, CSS, JavaScript, and React.</p>
+                            </div>
+                        </div>
+                        <div class="workshop-card">
+                            <div class="workshop-header">
+                                <h3>Data Science Fundamentals</h3>
+                                <span class="badge ongoing-badge">Ongoing</span>
+                            </div>
+                            <div class="workshop-details">
+                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> Feb 15 - Mar 15, 2026</p>
+                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> 3:30 PM - 5:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Data Lab</p>
+                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> Dr. Priya Sharma</p>
+                                <p><strong>Description:</strong> Master Python, Data analysis, visualization, and machine learning basics.</p>
+                            </div>
+                        </div>
+                        <div class="workshop-card">
+                            <div class="workshop-header">
+                                <h3>Digital Marketing Masterclass</h3>
+                                <span class="badge upcoming-badge">Upcoming</span>
+                            </div>
+                            <div class="workshop-details">
+                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> March 20-24, 2026</p>
+                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> 10:00 AM - 12:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Seminar Hall B</p>
+                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> Mr. Vikram Singh</p>
+                                <p><strong>Description:</strong> Social media marketing, SEO, content strategy, and brand building techniques.</p>
+                            </div>
+                        </div>
+                        <div class="workshop-card">
+                            <div class="workshop-header">
+                                <h3>AI and Machine Learning</h3>
+                                <span class="badge upcoming-badge">Upcoming</span>
+                            </div>
+                            <div class="workshop-details">
+                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> April 1-12, 2026</p>
+                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> 1:00 PM - 4:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Tech Lab</p>
+                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> Prof. Arun Patel</p>
+                                <p><strong>Description:</strong> Introduction to AI, neural networks, deep learning, and practical ML projects.</p>
+                            </div>
+                        </div>
+                        <div class="workshop-card">
+                            <div class="workshop-header">
+                                <h3>Creative Writing Workshop</h3>
+                                <span class="badge upcoming-badge">Upcoming</span>
+                            </div>
+                            <div class="workshop-details">
+                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> February 21-28, 2026</p>
+                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> 4:00 PM - 6:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Literary Hall</p>
+                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> Ms. Anjali Verma</p>
+                                <p><strong>Description:</strong> Fiction writing, poetry, storytelling, and publishing techniques for aspiring writers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery -->
+            <section id="gallery" class="page">
+                <div class="header-banner">
+                    <img src="https://images.unsplash.com/photo-1516471080322-eb674972a29b?w=1200&h=400&fit=crop" alt="Gallery">
+                    <div class="banner-overlay">
+                        <h1>Event Gallery</h1>
+                        <p>Relive the best moments from our events</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <img src="images/c0.jpeg" alt="Event 1">
+                            <div class="gallery-overlay">
+                                <p>Annual Sports Day - 2025</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="images/c3.jpeg" alt="Event 2">
+                            <div class="gallery-overlay">
+                                <p>Cultural Dance Night - 2025</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="images/c4.jpeg" alt="Event 3">
+                            <div class="gallery-overlay">
+                                <p>Debate Championship - 2025</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="images/c5.jpeg" alt="Event 4">
+                            <div class="gallery-overlay">
+                                <p>Tech Summit Opening - 2025</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="images/c6.jpeg" alt="Event 5">
+                            <div class="gallery-overlay">
+                                <p>Art Exhibition - 2025</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="images/c7.jpeg" alt="Event 6">
+                            <div class="gallery-overlay">
+                                <p>Music Performance - 2025</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="images/c8.jpeg" alt="Event 7">
+                            <div class="gallery-overlay">
+                                <p>Science Fair - 2025</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="images/c9.jpeg" alt="Event 8">
+                            <div class="gallery-overlay">
+                                <p>Freshers Welcome - 2025</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="images/campus.jpeg" alt="Event 9">
+                            <div class="gallery-overlay">
+                                <p>Awards Ceremony - 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About College -->
+            <section id="about" class="page">
+                <div class="header-banner">
+                    <img src="https://images.unsplash.com/photo-1427504494785-cddeae729840?w=1200&h=400&fit=crop" alt="About">
+                    <div class="banner-overlay">
+                        <h1>About Our College</h1>
+                        <p>Excellence in education since 1950</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="about-container">
+                        <div class="about-section">
+                            <h2>📜 About Banasthali Vidyapith</h2>
+                            <p>
+                                <strong>Banasthali Vidyapith</strong>, established in 1935, is one of India's premier women's educational institutions dedicated to fostering excellence in academics, character formation, and holistic development. With a rich legacy spanning nearly 90 years, our institution has empowered thousands of women to become leaders, educators, entrepreneurs, and changemakers in society. The college is committed to providing world-class education with traditional Indian values and modern pedagogical approaches.
+                            </p>
+                            <p>
+                                Located in a serene campus environment, Banasthali Vidyapith integrates five-fold education - Intellectual, Physical, Aesthetic, Moral, and Practical - to create well-rounded individuals. Our distinguished alumni have excelled in diverse fields including academia, business, government, healthcare, and international organizations.
+                            </p>
+                        </div>
+                        <div class="about-section">
+                            <h2>🎯 Our Vision</h2>
+                            <p>
+                                To be a globally recognized institution of excellence in women's education that empowers students with knowledge, values, and skills to lead sustainable development and contribute to societal progress. We envision our graduates as confident, compassionate, and capable leaders who uphold integrity and excellence in all endeavors.
+                            </p>
+                        </div>
+                        <div class="about-section">
+                            <h2>✨ Our Mission</h2>
+                            <p>
+                                To provide comprehensive, inclusive, and quality education that integrates academic rigor with character development. To nurture intellectual growth, critical thinking, and practical skills while instilling values of social responsibility, environmental consciousness, and gender sensitivity. Our mission is to prepare women leaders who champion positive change and contribute meaningfully to nation-building and global welfare.
+                            </p>
+                        </div>
+                        <div class="about-section">
+                            <h2>📊 By The Numbers</h2>
+                            <div class="stats-grid">
+                                <div class="stat">
+                                    <h3>8000+</h3>
+                                    <p>Students</p>
+                                </div>
+                                <div class="stat">
+                                    <h3>250+</h3>
+                                    <p>Faculty Members</p>
+                                </div>
+                                <div class="stat">
+                                    <h3>90+</h3>
+                                    <p>Years of Excellence</p>
+                                </div>
+                                <div class="stat">
+                                    <h3>100%</h3>
+                                    <p>NAAC Accredited</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-section">
+                            <h2>🏫 Campus Facilities at Banasthali</h2>
+                            <ul>
+                                <li>World-class library with extensive digital and physical resources</li>
+                                <li>Advanced laboratories for science and engineering disciplines</li>
+                                <li>100% Wi-Fi campus with cutting-edge technology</li>
+                                <li>Olympic-size sports complex with multiple sporting facilities</li>
+                                <li>World-class auditorium and cultural centers for performances</li>
+                                <li>Comfortable residential facilities for all students</li>
+                                <li>Modern medical center and comprehensive counseling services</li>
+                                <li>Cafeteria, recreational facilities, and green spaces</li>
+                                <li>Entrepreneurship incubation center and innovation hub</li>
+                                <li>Research centers and collaborative study spaces</li>
+                            </ul>
+                        </div>
+                        <div class="about-section">
+                            <h2>👩‍🎓 Student Life at Banasthali</h2>
+                            <p>
+                                Banasthali believes in nurturing all-around development. Our vibrant student community is enriched through 25+ clubs and societies, regular seminars by industry experts, inter-college sports programs, cultural festivals, and community engagement initiatives. Students are encouraged to pursue research projects, take up leadership roles, participate in social service, and develop entrepreneurial ventures. The college fosters an inclusive, supportive environment where every student can discover her potential and contribute to meaningful social change.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="page">
+                <div class="header-banner">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop" alt="Contact">
+                    <div class="banner-overlay">
+                        <h1>Contact Us</h1>
+                        <p>We'd love to hear from you</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="contact-container">
+                        <div class="contact-form">
+                            <h2>Send us a Message</h2>
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <label for="name">Full Name:</label>
+                                    <input type="text" id="name" placeholder="Your Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cemail">Email:</label>
+                                    <input type="email" id="cemail" placeholder="Your Email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone:</label>
+                                    <input type="tel" id="phone" placeholder="Your Phone Number" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subject">Subject:</label>
+                                    <input type="text" id="subject" placeholder="Subject" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Message:</label>
+                                    <textarea id="message" rows="6" placeholder="Your Message" required></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">Send Message</button>
+                            </form>
+                        </div>
+                        <div class="contact-info">
+                            <h2>Contact Information</h2>
+                            <div class="contact-details">
+                                <div class="detail-item">
+                                    <h3><i class="fas fa-map-marker-alt"></i> Address</h3>
+                                    <p>College Campus Road<br>Education City<br>State - 400001</p>
+                                </div>
+                                <div class="detail-item">
+                                    <h3><i class="fas fa-phone"></i> Phone</h3>
+                                    <p>Main Office: +91-22-XXXX-XXXX<br>Admissions: +91-22-XXXX-XXXX<br>Emergency: +91-22-XXXX-XXXX</p>
+                                </div>
+                                <div class="detail-item">
+                                    <h3><i class="fas fa-envelope"></i> Email</h3>
+                                    <p>General: info@college.edu<br>Admissions: admissions@college.edu<br>Support: support@college.edu</p>
+                                </div>
+                                <div class="detail-item">
+                                    <h3><i class="fas fa-clock"></i> Office Hours</h3>
+                                    <p>Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday: 10:00 AM - 2:00 PM<br>Sunday: Closed</p>
+                                </div>
+                                <div class="social-links">
+                                    <h3>Follow Us</h3>
+                                    <a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">Instagram</a> | <a href="#">LinkedIn</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Privacy & Settings -->
+            <section id="privacy" class="page">
+                <div class="header-banner">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&h=400&fit=crop" alt="Privacy">
+                    <div class="banner-overlay">
+                        <h1>Privacy & Settings</h1>
+                        <p>Your data security and privacy matter to us</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="privacy-container">
+                        <div class="privacy-section">
+                            <h2>🔐 Privacy Policy</h2>
+                            <div class="privacy-content">
+                                <h3>Information We Collect</h3>
+                                <p>
+                                    We collect personal information such as your name, email, roll number, and academic details 
+                                    to provide better services and personalized experiences. This information is collected with 
+                                    your consent and is used only for college-related purposes.
+                                </p>
+                                <h3>How We Use Your Data</h3>
+                                <ul>
+                                    <li>To provide access to college events and activities</li>
+                                    <li>To send you important college announcements</li>
+                                    <li>To maintain your academic records</li>
+                                    <li>To improve our services and website</li>
+                                    <li>To comply with legal requirements</li>
+                                </ul>
+                                <h3>Data Security</h3>
+                                <p>
+                                    We implement industry-standard security measures including encryption, secure servers, 
+                                    and regular security audits to protect your personal information from unauthorized access, 
+                                    alteration, or disclosure.
+                                </p>
+                                <h3>Your Rights</h3>
+                                <ul>
+                                    <li>Right to access your personal data</li>
+                                    <li>Right to correct inaccurate information</li>
+                                    <li>Right to request deletion of data</li>
+                                    <li>Right to opt-out of marketing communications</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="privacy-section">
+                            <h2>⚙️ Account Settings</h2>
+                            <div class="settings-panel">
+                                <div class="setting-item">
+                                    <label class="setting-label">
+                                        <input type="checkbox" checked> Receive event notifications
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="setting-label">
+                                        <input type="checkbox" checked> Receive workshop updates
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="setting-label">
+                                        <input type="checkbox"> Receive promotional emails
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="setting-label">
+                                        <input type="checkbox" checked> Make profile public
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="setting-label">
+                                        <input type="checkbox"> Share achievements publicly
+                                    </label>
+                                </div>
+                                <div class="setting-button-group">
+                                    <button class="btn-primary" onclick="alert('Settings saved successfully!')">Save Settings</button>
+                                    <button class="btn-secondary" onclick="alert('Password changed successfully!')">Change Password</button>
+                                    <button class="btn-danger" onclick="alert('Account deleted. Redirecting...')">Delete Account</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="privacy-section">
+                            <h2>📋 Terms of Service</h2>
+                            <div class="privacy-content">
+                                <h3>User Responsibilities</h3>
+                                <p>
+                                    Users agree to use this portal responsibly and not engage in any activities that may 
+                                    violate college policies or applicable laws. This includes not sharing login credentials, 
+                                    not accessing other users' accounts, and not misusing the platform.
+                                </p>
+                                <h3>College's Commitment</h3>
+                                <p>
+                                    The college is committed to maintaining this platform with integrity, ensuring fair access 
+                                    to all students, and continuously improving the user experience. We reserve the right to 
+                                    update policies and features as needed.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
