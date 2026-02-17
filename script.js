@@ -2,6 +2,7 @@
 const API_BASE = '/api';
 let authToken = localStorage.getItem('authToken');
 let currentUser = localStorage.getItem('currentUser') ? JSON.parse(localStorage.getItem('currentUser')) : null;
+let adminToken = localStorage.getItem('adminToken');
 
 // API Helper Functions
 async function apiCall(endpoint, method = 'GET', data = null) {
@@ -32,6 +33,95 @@ async function apiCall(endpoint, method = 'GET', data = null) {
     } catch (error) {
         console.error('API Error:', error);
         throw error;
+    }
+}
+
+function setAdminStatus(message, isError = false) {
+    const statusEl = document.getElementById('adminStatus');
+    if (statusEl) {
+        statusEl.textContent = message;
+        statusEl.classList.toggle('error', isError);
+    }
+}
+
+function getAdminToken() {
+    if (adminToken) {
+        return adminToken;
+    }
+
+    const token = window.prompt('Enter admin token to access messages:');
+    if (token && token.trim()) {
+        adminToken = token.trim();
+        localStorage.setItem('adminToken', adminToken);
+        return adminToken;
+    }
+
+    return null;
+}
+
+function clearAdminToken() {
+    adminToken = null;
+    localStorage.removeItem('adminToken');
+    setAdminStatus('Admin token cleared. Refresh to enter a new token.', false);
+}
+
+async function adminApiCall(endpoint) {
+    const token = getAdminToken();
+    if (!token) {
+        throw new Error('Admin token required');
+    }
+
+    const response = await fetch(API_BASE + endpoint, {
+        headers: {
+            'X-Admin-Token': token
+        }
+    });
+
+    const result = await response.json();
+    if (!response.ok) {
+        throw new Error(result.error || 'Admin request failed');
+    }
+
+    return result;
+}
+
+function formatAdminDate(value) {
+    if (!value) return 'N/A';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleString();
+}
+
+function renderAdminMessages(messages) {
+    const body = document.getElementById('adminMessagesBody');
+    if (!body) return;
+
+    if (!messages || messages.length === 0) {
+        body.innerHTML = '<tr><td colspan="6">No messages found.</td></tr>';
+        return;
+    }
+
+    body.innerHTML = messages.map(message => `
+        <tr>
+            <td>${formatAdminDate(message.created_at)}</td>
+            <td>${message.name || ''}</td>
+            <td>${message.email || ''}</td>
+            <td>${message.phone || ''}</td>
+            <td>${message.subject || ''}</td>
+            <td>${message.message || ''}</td>
+        </tr>
+    `).join('');
+}
+
+async function loadAdminMessages() {
+    try {
+        setAdminStatus('Loading messages...', false);
+        const messages = await adminApiCall('/admin/messages');
+        renderAdminMessages(messages);
+        setAdminStatus(`Loaded ${messages.length} message(s).`, false);
+    } catch (error) {
+        setAdminStatus(error.message, true);
+        console.error('Failed to load admin messages:', error);
     }
 }
 
@@ -144,7 +234,7 @@ async function loadEvents() {
 async function loadWorkshops() {
     try {
         const workshops = await apiCall('/workshops');
-        const workshopsContainer = document.getElementById('workshopsList') || document.querySelector('.workshops-container');
+        const workshopsContainer = document.querySelector('.workshops-list') || document.getElementById('workshopsList') || document.querySelector('.workshops-container');
         
         if (workshopsContainer) {
             workshopsContainer.innerHTML = '';
@@ -171,7 +261,7 @@ async function loadWorkshops() {
 async function loadClubs() {
     try {
         const clubs = await apiCall('/clubs');
-        const clubsContainer = document.getElementById('clubsList') || document.querySelector('.clubs-container');
+        const clubsContainer = document.querySelector('.clubs-grid') || document.getElementById('clubsList') || document.querySelector('.clubs-container');
         
         if (clubsContainer) {
             clubsContainer.innerHTML = '';
@@ -465,11 +555,20 @@ document.querySelectorAll('.nav-item').forEach(item => {
             pageElement.classList.add('active');
             window.scrollTo(0, 0);
 
-            // Load data for specific pages
-            if (pageId === 'events') loadEvents();
-            if (pageId === 'workshops') loadWorkshops();
-            if (pageId === 'clubs') loadClubs();
-            if (pageId === 'dashboard') loadDashboard();
+            // Load data for specific pages from API
+            if (pageId === 'events') {
+                loadEvents();
+            } else if (pageId === 'workshops') {
+                loadWorkshops();
+            } else if (pageId === 'clubs') {
+                loadClubs();
+            } else if (pageId === 'dashboard') {
+                loadDashboard();
+            } else if (pageId === 'admin') {
+                loadAdminMessages();
+            } else if (pageId === 'home') {
+                loadEvents(); // Also load events preview on home
+            }
         }
     });
 });
@@ -584,6 +683,7 @@ document.addEventListener('DOMContentLoaded', function() {
             once: false,
             mirror: true
         });
+        document.body.classList.add('aos-ready');
     }
 
     // Animate counters on home page
@@ -621,16 +721,16 @@ document.addEventListener('DOMContentLoaded', function() {
         firstNav.click();
     }
     
+    // Load initial data for home page
+    loadEvents().catch(err => console.warn('Could not load events at startup:', err));
+    
     // Add event listener for filter buttons
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach((btn, index) => {
         btn.addEventListener('click', filterEvents);
     });
 
-    // Load initial data
-    loadEvents();
-    loadWorkshops();
-    loadClubs();
+    // Load initial data only when API-backed pages are used
 
     // Add ripple effect to all buttons
     addRippleEffect();

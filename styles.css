@@ -123,10 +123,20 @@ body {
 .page {
     display: none;
     animation: fadeIn 0.3s ease-in;
+    visibility: visible;
+    opacity: 1;
 }
 
 .page.active {
     display: block;
+    visibility: visible;
+    opacity: 1;
+}
+
+.page.active [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
 }
 
 @keyframes fadeIn {
@@ -328,7 +338,9 @@ body {
     overflow: hidden;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeInScale 0.5s ease-out backwards;
+    animation: fadeInScale 0.5s ease-out 0.1s both;
+    opacity: 1;
+    transform: scale(1);
 }
 
 .event-card:hover {
@@ -380,7 +392,7 @@ body {
     border-radius: 10px;
     text-align: center;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    animation: fadeInScale 0.6s ease-out backwards;
+    animation: fadeInScale 0.6s ease-out 0.1s both;
     position: relative;
     overflow: hidden;
 }
@@ -617,6 +629,8 @@ body {
     gap: 10px;
     margin-bottom: 30px;
     flex-wrap: wrap;
+    visibility: visible;
+    opacity: 1;
 }
 
 .filter-btn {
@@ -649,6 +663,8 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 25px;
+    visibility: visible;
+    opacity: 1;
 }
 
 .event-item {
@@ -658,23 +674,36 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
     position: relative;
+    opacity: 1;
+    display: block;
+    visibility: visible;
 }
 
 .event-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 20px rgba(0, 45, 92, 0.15);
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 45, 92, 0.2);
 }
 
 .event-item img {
     width: 100%;
     height: 200px;
     object-fit: cover;
+    display: block;
+    background-color: var(--light-gray);
+    transition: transform 0.4s ease;
+}
+
+.event-item:hover img {
+    transform: scale(1.08);
 }
 
 .event-item h3 {
     color: var(--dark-blue);
     padding: 15px;
     margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    visibility: visible;
 }
 
 .event-item p {
@@ -682,6 +711,7 @@ body {
     color: var(--dark-gray);
     font-size: 14px;
     margin: 8px 0;
+    visibility: visible;
 }
 
 .event-item p:last-of-type {
@@ -696,6 +726,8 @@ body {
     font-weight: bold;
     margin-left: 15px;
     margin-bottom: 15px;
+    visibility: visible;
+    opacity: 1;
 }
 
 .upcoming-badge {
@@ -727,7 +759,9 @@ body {
     overflow: hidden;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
-    animation: fadeInScale 0.5s ease-out backwards;
+    animation: fadeInScale 0.5s ease-out 0.1s both;
+    opacity: 1;
+    transform: scale(1);
 }
 
 .club-card:hover {
@@ -781,7 +815,9 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
     border-top: 5px solid var(--light-blue);
-    animation: fadeInScale 0.5s ease-out backwards;
+    animation: fadeInScale 0.5s ease-out 0.1s both;
+    opacity: 1;
+    transform: scale(1);
 }
 
 .education-card:hover {
@@ -834,7 +870,9 @@ body {
     overflow: hidden;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
-    animation: slideInLeft 0.6s ease-out backwards;
+    animation: slideInLeft 0.6s ease-out 0.1s both;
+    opacity: 1;
+    transform: translateX(0);
 }
 
 .workshop-card:hover {
@@ -891,7 +929,9 @@ body {
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
-    animation: zoomIn 0.5s ease-out backwards;
+    animation: zoomIn 0.5s ease-out 0.1s both;
+    opacity: 1;
+    transform: scale(1);
 }
 
 .gallery-item img {
@@ -899,6 +939,8 @@ body {
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: block;
+    background-color: var(--light-gray);
 }
 
 .gallery-item:hover {
@@ -1505,4 +1547,58 @@ body {
     .setting-button-group button {
         width: 100%;
     }
+}
+
+/* Admin Dashboard */
+.admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.admin-status {
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: var(--light-gray);
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.admin-status.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.admin-table-wrapper {
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.admin-table th,
+.admin-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e6e6e6;
+    font-size: 14px;
+    vertical-align: top;
+}
+
+.admin-table th {
+    background: var(--light-blue);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.admin-table tbody tr:hover {
+    background: #f9fbff;
 }

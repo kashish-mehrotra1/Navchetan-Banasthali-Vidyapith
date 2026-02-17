@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 </head>
 <body>
+    <div class="animated-bg" aria-hidden="true"></div>
     <div class="container">
         <!-- Left Sidebar Navigation -->
         <aside class="sidebar">
@@ -39,6 +40,9 @@
                 </a>
                 <a href="#" class="nav-item" data-page="contact">
                     <i class="fas fa-envelope"></i> Contact
+                </a>
+                <a href="#" class="nav-item" data-page="admin">
+                    <i class="fas fa-shield-alt"></i> Admin Dashboard
                 </a>
                 <a href="#" class="nav-item" data-page="privacy">
                     <i class="fas fa-lock"></i> Privacy & Settings
@@ -139,7 +143,7 @@
                             <span class="badge upcoming-badge">Upcoming</span>
                         </div>
                         <div class="event-item past" data-aos="fade-up">
-                            <img src="pictures/adm.jpeg" alt="Orientation">
+                            <img src="pictures/orientation.jpeg" alt="Orientation">
                             <h3>Freshers Orientation</h3>
                             <p><i class="fas fa-map-marker-alt"></i> Main Campus</p>
                             <p><i class="fas fa-calendar"></i> August 15, 2025</p>
@@ -155,7 +159,7 @@
                             <span class="badge upcoming-badge">Upcoming</span>
                         </div>
                         <div class="event-item past" data-aos="fade-up">
-                            <img src="https://images.unsplash.com/photo-1503069107399-f01a095fb1d2?w=400&h=250&fit=crop" alt="Science Fair">
+                            <img src="pictures/science.jpg" alt="Science Fair">
                             <h3>Science Innovation Fair</h3>
                             <p><i class="fas fa-map-marker-alt"></i> Science Block</p>
                             <p><i class="fas fa-calendar"></i> January 30, 2026</p>
@@ -166,12 +170,12 @@
                 </div>
             </section>
 
-            <!-- Clubs & Communities -->
+            <!-- Clubs -->
             <section id="clubs" class="page">
                 <div class="header-banner">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop" alt="Clubs">
+                    <img src="pictures/cultural.jpeg" alt="Clubs">
                     <div class="banner-overlay">
-                        <h1>Clubs & Communities</h1>
+                        <h1>Clubs </h1>
                         <p>Explore our diverse student organizations</p>
                     </div>
                 </div>
@@ -187,7 +191,7 @@
                         </div>
                         <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="100" onclick="showClubCover('dance')" style="cursor: pointer;">
                             <img src="pics/d.jpg" alt="Dance Club">
-                            <h3>💃 Dance Club</h3>
+                            <h3> Dance Club</h3>
                             <p><strong>Meeting Time:</strong> Monday & Thursday, 6 PM</p>
                             <p><strong>Venue:</strong> Dance Hall</p>
                             <p>Contemporary, classical, and cultural dance forms for enthusiasts of all levels.</p>
@@ -195,14 +199,14 @@
                         </div>
                         <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="200" onclick="showClubCover('literary')" style="cursor: pointer;">
                             <img src="pics/l.jpg" alt="Literary Club">
-                            <h3>📖 Literary Club</h3>
+                            <h3>Literary Club</h3>
                             <p><strong>Meeting Time:</strong> Tuesday & Friday, 4 PM</p>
                             <p><strong>Venue:</strong> Auditorium</p>
                             <p>For writers, poets, and literature enthusiasts to share and celebrate the written word.</p>
                             <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Literary Club - Contact: literary@college.edu')">Learn More</button>
                         </div>
                         <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="300">
-                            <img src="pics/t.jpg" alt="Tech Club">
+                            <img src="pictures/tech.jpeg" alt="Tech Club">
                             <h3>💻 Tech & Innovation Club</h3>
                             <p><strong>Meeting Time:</strong> Saturday, 2 PM</p>
                             <p><strong>Venue:</strong> Computer Lab</p>
@@ -210,16 +214,16 @@
                             <button class="btn-secondary" onclick="alert('Join Tech Club - Contact: techclub@college.edu')">Learn More</button>
                         </div>
                         <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="400" onclick="showClubCover('sports')" style="cursor: pointer;">
-                            <img src="pics/s.jpg" alt="Sports Club">
-                            <h3>⚽ Sports Club</h3>
+                            <img src="pictures/archery.jpeg" alt="Sports Club">
+                            <h3> Sports Club</h3>
                             <p><strong>Meeting Time:</strong> Daily, 6 PM</p>
                             <p><strong>Venue:</strong> Sports Ground</p>
                             <p>Various sports activities including cricket, football, volleyball, and badminton.</p>
                             <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Sports Club - Contact: sports@college.edu')">Learn More</button>
                         </div>
                         <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="500">
-                            <img src="pics/cl.jpg" alt="Cultural Club">
-                            <h3>🌍 Cultural Club</h3>
+                            <img src="" alt="Cultural Club">
+                            <h3> Cultural Club</h3>
                             <p><strong>Meeting Time:</strong> Sunday, 3 PM</p>
                             <p><strong>Venue:</strong> Cultural Center</p>
                             <p>Celebrating diverse cultures through festivals, shows, and cultural exchanges.</p>
@@ -232,7 +236,7 @@
             <!-- Five Fold Education -->
             <section id="education" class="page">
                 <div class="header-banner">
-                    <img src="pictures/p2.jpeg" alt="Education">
+                    <img src="" alt="Education">
                     <div class="banner-overlay">
                         <h1>Five Fold Education</h1>
                         <p>Holistic development through diverse learning pillars</p>
@@ -241,7 +245,7 @@
                 <div class="content">
                     <div class="education-grid">
                         <div class="education-card" data-aos="zoom-in" data-aos-delay="0">
-                            <div class="education-icon">🎨</div>
+                            <div class="education-icon"></div>
                             <h3>Aesthetic Education</h3>
                             <p>Cultivating artistic sensibilities through visual arts, music, dance, and creative expression programs.</p>
                             <ul>
@@ -252,7 +256,7 @@
                             </ul>
                         </div>
                         <div class="education-card" data-aos="zoom-in" data-aos-delay="100">
-                            <div class="education-icon">💪</div>
+                            <div class="education-icon"></div>
                             <h3>Physical Education</h3>
                             <p>Building strong bodies and healthy habits through sports, fitness, and wellness programs.</p>
                             <ul>
@@ -263,7 +267,7 @@
                             </ul>
                         </div>
                         <div class="education-card" data-aos="zoom-in" data-aos-delay="200">
-                            <div class="education-icon">❤️</div>
+                            <div class="education-icon"></div>
                             <h3>Moral Education</h3>
                             <p>Developing character and ethical values through seminars, motivational talks, and volunteering.</p>
                             <ul>
@@ -274,7 +278,7 @@
                             </ul>
                         </div>
                         <div class="education-card" data-aos="zoom-in" data-aos-delay="300">
-                            <div class="education-icon">🔬</div>
+                            <div class="education-icon"></div>
                             <h3>Practical Education</h3>
                             <p>Hands-on learning through internships, projects, lab work, and industry collaborations.</p>
                             <ul>
@@ -285,7 +289,7 @@
                             </ul>
                         </div>
                         <div class="education-card" data-aos="zoom-in" data-aos-delay="400">
-                            <div class="education-icon">🧠</div>
+                            <div class="education-icon"></div>
                             <h3>Intellectual Education</h3>
                             <p>Fostering critical thinking and academic excellence through seminars, research, and knowledge sessions.</p>
                             <ul>
@@ -302,7 +306,7 @@
             <!-- Sessions & Workshops -->
             <section id="workshops" class="page">
                 <div class="header-banner">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop" alt="Workshops">
+                    <img src="pictures/workshop.jpg" alt="Workshops">
                     <div class="banner-overlay">
                         <h1>Sessions & Workshops</h1>
                         <p>Enhance your skills with our expert-led programs</p>
@@ -382,7 +386,7 @@
             <!-- Gallery -->
             <section id="gallery" class="page">
                 <div class="header-banner">
-                    <img src="https://images.unsplash.com/photo-1516471080322-eb674972a29b?w=1200&h=400&fit=crop" alt="Gallery">
+                    <img src="pictures/gallery.jpeg" alt="Gallery">
                     <div class="banner-overlay">
                         <h1>Event Gallery</h1>
                         <p>Relive the best moments from our events</p>
@@ -451,7 +455,7 @@
             <!-- About College -->
             <section id="about" class="page">
                 <div class="header-banner">
-                    <img src="https://images.unsplash.com/photo-1427504494785-cddeae729840?w=1200&h=400&fit=crop" alt="About">
+                    <img src="pictures/abouttt.jpeg" alt="About">
                     <div class="banner-overlay">
                         <h1>About Our College</h1>
                         <p>Excellence in education since 1950</p>
@@ -529,7 +533,7 @@
             <!-- Contact -->
             <section id="contact" class="page">
                 <div class="header-banner">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop" alt="Contact">
+                    <img src="pictures/con.jpeg" alt="Contact">
                     <div class="banner-overlay">
                         <h1>Contact Us</h1>
                         <p>We'd love to hear from you</p>
@@ -592,6 +596,43 @@
                 </div>
             </section>
 
+            <!-- Admin Dashboard -->
+            <section id="admin" class="page">
+                <div class="header-banner">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=400&fit=crop" alt="Admin">
+                    <div class="banner-overlay">
+                        <h1>Admin Dashboard</h1>
+                        <p>Manage contact submissions</p>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="admin-toolbar">
+                        <button class="btn-secondary" onclick="loadAdminMessages()">Refresh Messages</button>
+                        <button class="btn-secondary" onclick="clearAdminToken()">Clear Admin Token</button>
+                    </div>
+                    <div id="adminStatus" class="admin-status">Admin token required to view messages.</div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Subject</th>
+                                    <th>Message</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminMessagesBody">
+                                <tr>
+                                    <td colspan="6">No messages loaded yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             <!-- Privacy & Settings -->
             <section id="privacy" class="page">
                 <div class="header-banner">
@@ -648,26 +689,6 @@
                                         <input type="checkbox" checked> Receive workshop updates
                                     </label>
                                 </div>
-                                <div class="setting-item">
-                                    <label class="setting-label">
-                                        <input type="checkbox"> Receive promotional emails
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <label class="setting-label">
-                                        <input type="checkbox" checked> Make profile public
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <label class="setting-label">
-                                        <input type="checkbox"> Share achievements publicly
-                                    </label>
-                                </div>
-                                <div class="setting-button-group">
-                                    <button class="btn-primary" onclick="alert('Settings saved successfully!')">Save Settings</button>
-                                    <button class="btn-secondary" onclick="alert('Password changed successfully!')">Change Password</button>
-                                    <button class="btn-danger" onclick="alert('Account deleted. Redirecting...')">Delete Account</button>
-                                </div>
                             </div>
                         </div>
                         <div class="privacy-section">
@@ -694,6 +715,69 @@
     </div>
 
                     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+                    
+                    <!-- Firebase SDK -->
+                    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+                    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+                    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-analytics-compat.js"></script>
+                    
+                    <!-- Firebase Configuration & Contact Form Integration -->
+                    <script>
+                        // Firebase Configuration
+                        const firebaseConfig = {
+                            apiKey: "AIzaSyAOKFbg53nYPrvzwE4LVNjHYsJAVxZHXU0",
+                            authDomain: "navchetan-4cca4.firebaseapp.com",
+                            projectId: "navchetan-4cca4",
+                            storageBucket: "navchetan-4cca4.firebasestorage.app",
+                            messagingSenderId: "53039520359",
+                            appId: "1:53039520359:web:f54b1e380697d9fdf992c2",
+                            measurementId: "G-DV3B808Q09"
+                        };
+
+                        // Initialize Firebase
+                        firebase.initializeApp(firebaseConfig);
+                        const db = firebase.firestore();
+                        firebase.analytics();
+
+                        // Contact Form Integration
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const contactForm = document.getElementById('contactForm');
+                            
+                            if (contactForm) {
+                                contactForm.addEventListener('submit', async function(e) {
+                                    e.preventDefault();
+                                    
+                                    const submitButton = contactForm.querySelector('button[type="submit"]');
+                                    const originalText = submitButton.textContent;
+                                    submitButton.textContent = 'Sending...';
+                                    submitButton.disabled = true;
+                                    
+                                    const formData = {
+                                        name: document.getElementById('name').value.trim(),
+                                        email: document.getElementById('cemail').value.trim(),
+                                        phone: document.getElementById('phone').value.trim(),
+                                        subject: document.getElementById('subject').value.trim(),
+                                        message: document.getElementById('message').value.trim(),
+                                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                                        source: 'contact'
+                                    };
+                                    
+                                    try {
+                                        await db.collection('contactMessages').add(formData);
+                                        alert('✅ Message sent successfully! We will get back to you soon.');
+                                        contactForm.reset();
+                                    } catch (error) {
+                                        console.error('Error sending message:', error);
+                                        alert('❌ Failed to send message. Please try again.');
+                                    } finally {
+                                        submitButton.textContent = originalText;
+                                        submitButton.disabled = false;
+                                    }
+                                });
+                            }
+                        });
+                    </script>
+                    
                     <script src="script.js"></script>
 </body>
 </html>

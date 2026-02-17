@@ -30,6 +30,7 @@ app.use('/api/workshops', require('./routes/workshops'));
 app.use('/api/clubs', require('./routes/clubs'));
 app.use('/api/contact', require('./routes/contact'));
 app.use('/api/users', require('./routes/users'));
+app.use('/api/admin', require('./routes/admin'));
 
 // Serve the main page
 app.get('/', (req, res) => {

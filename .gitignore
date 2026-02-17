@@ -32,6 +32,10 @@ Thumbs.db
 dist/
 build/
 
+# Static assets not required in repo
+images/
+pictures/
+
 # Logs
 logs/
 *.log
