@@ -35,5 +35,11 @@ PORT=3000
 # add other keys here
 ```
 
+#### Team Members
+
+- Lananya Singh – Frontend Development
+- Kashish Mehrotar – Backend & Database
+- Kashish Mehrotra – UI/UX Design
+
 ## Author
 Kashish Mehrotra ( Team CodeCadets)
