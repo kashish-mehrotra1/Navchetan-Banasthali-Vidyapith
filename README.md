@@ -10,7 +10,7 @@ A web app for showcasing campus events, clubs, and workshops, with an admin pane
 ## Tech Stack
 - Frontend: HTML, CSS, JavaScript
 - Backend: Node.js, Express
-- Database: SQLite or Firebase (as configured)
+- Database: Firebase
 
 ## Getting Started
 ```bash
@@ -35,8 +35,5 @@ PORT=3000
 # add other keys here
 ```
 
-## Deployment
-Add your live URL here: https://your-live-site.com
-
 ## Author
-Kashish Mehrotra
+Kashish Mehrotra ( Team CodeCadets)
