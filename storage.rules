@@ -1,0 +1,48 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function isValidImageType() {
+      return request.resource.contentType.matches('image/.*');
+    }
+    
+    function isValidFileSize(maxSizeMB) {
+      return request.resource.size < maxSizeMB * 1024 * 1024;
+    }
+    
+    // User profile pictures
+    match /users/{userId}/profile/{fileName} {
+      // Users can read any profile picture
+      allow read: if true;
+      // Users can only upload their own profile picture
+      allow write: if isAuthenticated() && 
+                     isOwner(userId) && 
+                     isValidImageType() && 
+                     isValidFileSize(5); // 5MB limit
+    }
+    
+    // User private files
+    match /users/{userId}/private/{allPaths=**} {
+      allow read, write: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // Public files
+    match /public/{allPaths=**} {
+      // Anyone can read public files
+      allow read: if true;
+      // Only authenticated users can upload
+      allow write: if isAuthenticated() && isValidFileSize(10); // 10MB limit
+    }
+    
+    // Add more storage rules as needed
+  }
+}
