@@ -5,6 +5,36 @@ const db = require('../db');
 
 const router = express.Router();
 
+// Role Check Endpoint
+router.get('/check-role', (req, res) => {
+    const token = req.headers.authorization?.split('Bearer ')[1];
+    
+    if (!token) {
+        return res.json({
+            authenticated: false,
+            role: null,
+            message: 'No token provided'
+        });
+    }
+
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+        res.json({
+            authenticated: true,
+            role: decoded.role || 'student',
+            userId: decoded.id,
+            email: decoded.email,
+            full_name: decoded.full_name
+        });
+    } catch (error) {
+        res.status(401).json({
+            authenticated: false,
+            role: null,
+            message: 'Invalid token'
+        });
+    }
+});
+
 // Register
 router.post('/register', async (req, res) => {
     try {
@@ -17,12 +47,12 @@ router.post('/register', async (req, res) => {
         const hashedPassword = bcrypt.hashSync(password, 10);
 
         const result = await db.run(
-            'INSERT INTO users (email, roll_number, password, full_name, department) VALUES (?, ?, ?, ?, ?)',
-            [email, roll_number, hashedPassword, full_name, department]
+            'INSERT INTO users (email, roll_number, password, full_name, department, role) VALUES (?, ?, ?, ?, ?, ?)',
+            [email, roll_number, hashedPassword, full_name, department, 'student']
         );
 
         const token = jwt.sign(
-            { id: result.id, email, roll_number },
+            { id: result.id, email, roll_number, role: 'student', full_name },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRY }
         );
@@ -30,7 +60,7 @@ router.post('/register', async (req, res) => {
         res.status(201).json({
             message: 'User registered successfully',
             token,
-            user: { id: result.id, email, roll_number, full_name }
+            user: { id: result.id, email, roll_number, full_name, role: 'student' }
         });
     } catch (error) {
         res.status(400).json({ error: error.message });
@@ -61,8 +91,9 @@ router.post('/login', async (req, res) => {
             return res.status(401).json({ error: 'Incorrect password' });
         }
 
+        const userRole = user.role || 'student';
         const token = jwt.sign(
-            { id: user.id, email: user.email, roll_number: user.roll_number },
+            { id: user.id, email: user.email, roll_number: user.roll_number, role: userRole, full_name: user.full_name },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRY }
         );
@@ -75,7 +106,8 @@ router.post('/login', async (req, res) => {
                 email: user.email,
                 roll_number: user.roll_number,
                 full_name: user.full_name,
-                department: user.department
+                department: user.department,
+                role: userRole
             }
         });
     } catch (error) {

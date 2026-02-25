@@ -22,6 +22,8 @@ const initDB = () => {
                     department TEXT,
                     semester TEXT,
                     phone TEXT,
+                    role TEXT DEFAULT 'student',
+                    firebase_uid TEXT UNIQUE,
                     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
                 )
             `);

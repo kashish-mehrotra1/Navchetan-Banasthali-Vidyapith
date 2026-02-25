@@ -3,6 +3,7 @@ const express = require('express');
 const path = require('path');
 const cors = require('cors');
 const { initDB } = require('./db');
+const { extractUser, verifyAdmin } = require('./middleware/role-auth');
 
 const app = express();
 
@@ -16,6 +17,7 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '.')));
+app.use(extractUser); // Add role-based auth middleware
 
 // Initialize database
 initDB().catch(err => {
@@ -30,6 +32,16 @@ app.use('/api/workshops', require('./routes/workshops'));
 app.use('/api/clubs', require('./routes/clubs'));
 app.use('/api/contact', require('./routes/contact'));
 app.use('/api/users', require('./routes/users'));
+app.use('/api/admin', require('./routes/admin'));
+
+// Role Check Endpoint (for frontend to verify user role)
+app.get('/api/user/role', (req, res) => {
+    res.json({
+        authenticated: !!req.user,
+        role: req.user?.role || null,
+        user: req.user ? { email: req.user.email, full_name: req.user.full_name } : null
+    });
+});
 
 // Serve the main page
 app.get('/', (req, res) => {

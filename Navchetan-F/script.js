@@ -2,6 +2,7 @@
 const API_BASE = '/api';
 let authToken = localStorage.getItem('authToken');
 let currentUser = localStorage.getItem('currentUser') ? JSON.parse(localStorage.getItem('currentUser')) : null;
+let userRole = localStorage.getItem('userRole') || 'guest';
 
 // API Helper Functions
 async function apiCall(endpoint, method = 'GET', data = null) {
@@ -46,13 +47,16 @@ async function handleLogin(email, roll, password) {
 
         authToken = result.token;
         currentUser = result.user;
+        userRole = result.user.role || 'student';
 
         localStorage.setItem('authToken', authToken);
         localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        localStorage.setItem('userRole', userRole);
 
         alert(`Welcome! Login successful for ${result.user.full_name}`);
         document.getElementById('loginForm').reset();
         updateAuthUI();
+        checkAdminAccess(); // Check if admin and show admin link
 
         return true;
     } catch (error) {
@@ -91,9 +95,12 @@ async function handleRegister(email, roll, password, fullName, department) {
 function handleLogout() {
     authToken = null;
     currentUser = null;
+    userRole = 'guest';
     localStorage.removeItem('authToken');
     localStorage.removeItem('currentUser');
+    localStorage.removeItem('userRole');
     updateAuthUI();
+    checkAdminAccess(); // Update admin link visibility
     alert('Logged out successfully');
 }
 
@@ -717,5 +724,66 @@ document.querySelectorAll('[title]').forEach(element => {
     });
 });
 
-console.log('College Events Portal - All systems operational!');
+// ========== ROLE-BASED ACCESS CONTROL ==========
+
+// Check if user is admin and enable admin panel access
+function checkAdminAccess() {
+    const adminLink = document.querySelector('[data-page="admin"]');
+    if (!adminLink) return;
+
+    if (userRole === 'admin' && currentUser) {
+        adminLink.style.display = 'block';
+        adminLink.style.color = '#ff6b6b';
+        adminLink.innerHTML = '<i class="fas fa-shield-alt"></i> 🔐 Admin Portal';
+        adminLink.title = `Admin Access - ${currentUser.full_name}`;
+    } else {
+        adminLink.style.display = 'none';
+    }
+}
+
+// Protect admin panel - redirect if not admin
+function protectAdminPanel() {
+    const currentPage = sessionStorage.getItem('currentPage') || 'home';
+    
+    if (currentPage === 'admin') {
+        if (userRole !== 'admin') {
+            alert('❌ Access Denied! Only administrators can access this panel. Redirecting to home...');
+            sessionStorage.setItem('currentPage', 'home');
+            showPage('home');
+            return false;
+        }
+        return true;
+    }
+}
+
+// Get user role from token
+async function getUserRole() {
+    if (!authToken) {
+        userRole = 'guest';
+        return 'guest';
+    }
+
+    try {
+        const response = await apiCall('/auth/check-role');
+        if (response.authenticated) {
+            userRole = response.role || 'student';
+            localStorage.setItem('userRole', userRole);
+            return userRole;
+        }
+    } catch (error) {
+        console.error('Error checking role:', error);
+    }
+    
+    return 'guest';
+}
+
+// Initialize role check on page load
+document.addEventListener('DOMContentLoaded', async () => {
+    if (authToken) {
+        await getUserRole();
+        checkAdminAccess();
+    }
+});
+
+console.log('College Events Portal - Role-based Access Control Enabled! ');
 
