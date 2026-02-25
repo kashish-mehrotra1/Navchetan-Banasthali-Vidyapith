@@ -16,10 +16,6 @@ package-lock.json
 .env.test.local
 .env.production.local
 
-# Media files (pictures/images)
-pictures/
-images/
-
 # OS files
 .DS_Store
 Thumbs.db

@@ -7,15 +7,18 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <!-- Spline Viewer -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.8/build/spline-viewer.js"></script>
 </head>
 <body>
+    <!-- Spline 3D Background -->
+    <spline-viewer id="spline-bg" url="https://prod.spline.design/YOUR-SCENE-ID/scene.splinecode" aria-hidden="true"></spline-viewer>
     <div class="animated-bg" aria-hidden="true"></div>
     <div class="container">
         <!-- Left Sidebar Navigation -->
         <aside class="sidebar">
             <div class="logo">
-                <img src="pictures/logo.jpeg" alt="NavChetan Logo" class="logo-img">
-                <h2>NavChetan</h2>
+                <h2>🎓 NavChetan</h2>
             </div>
             <nav class="nav-menu">
                 <a href="#" class="nav-item active" data-page="home">
@@ -42,9 +45,6 @@
                 <a href="#" class="nav-item" data-page="contact">
                     <i class="fas fa-envelope"></i> Contact
                 </a>
-                <a href="#" class="nav-item" data-page="admin">
-                    <i class="fas fa-shield-alt"></i> Administrator Dashboard
-                </a>
                 <a href="#" class="nav-item" data-page="privacy">
                     <i class="fas fa-lock"></i> Privacy & Settings
                 </a>
@@ -64,22 +64,25 @@
                     </div>
                 </div>
                 <div class="content">
-                    <div class="search-section">
-                        <h2>Discover Activities</h2>
-                        <div class="search-container">
-                            <input type="text" id="searchInput" class="search-input" placeholder="Search events, workshops, or clubs..." />
-                            <select id="searchFilter" class="search-filter">
-                                <option value="all">All</option>
-                                <option value="events">Events</option>
-                                <option value="workshops">Workshops</option>
-                                <option value="clubs">Clubs</option>
-                            </select>
-                            <button id="searchBtn" class="search-btn"><i class="fas fa-search"></i> Search</button>
+                    <h2>📢 Upcoming Events</h2>
+                    <div class="events-preview">
+                        <div class="event-card" data-aos="fade-up" data-aos-delay="0">
+                            <img src="pictures/music.jpg" alt="Music Festival">
+                            <h3>Annual Music Festival</h3>
+                            <p><i class="fas fa-calendar"></i> February 28, 2026</p>
+                            <p>Join us for a spectacular evening of music performances by talented students.</p>
                         </div>
-                        <div class="search-results" id="searchResults" style="display: none;">
-                            <h3>Search Results</h3>
-                            <div id="resultsContainer"></div>
-                            <button id="clearSearch" class="btn-secondary" style="margin-top: 20px;">Clear Results</button>
+                        <div class="event-card" data-aos="fade-up" data-aos-delay="100">
+                            <img src="pictures/tech.jpeg" alt="Tech Summit">
+                            <h3>Tech Innovation Summit</h3>
+                            <p><i class="fas fa-calendar"></i> March 15, 2026</p>
+                            <p>Explore cutting-edge technologies and showcase your innovations with peers.</p>
+                        </div>
+                        <div class="event-card" data-aos="fade-up" data-aos-delay="200">
+                            <img src="pictures/p3.jpeg" alt="Sports Day">
+                            <h3>College Sports Day</h3>
+                            <p><i class="fas fa-calendar"></i> March 22, 2026</p>
+                            <p>Celebrate athleticism and sportsmanship in our annual sports extravaganza.</p>
                         </div>
                     </div>
                     <div class="quick-stats">
@@ -109,19 +112,66 @@
                     </div>
                 </div>
                 <div class="content">
-                    <div class="filter-buttons" id="event-filters">
-                        <button class="filter-btn active" data-filter="all">All Events</button>
-                        <button class="filter-btn" data-filter="upcoming">Upcoming</button>
-                        <button class="filter-btn" data-filter="ongoing">Ongoing</button>
-                        <button class="filter-btn" data-filter="past">Past</button>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterEvents('all', event)">All Events</button>
+                        <button class="filter-btn" onclick="filterEvents('upcoming', event)">Upcoming</button>
+                        <button class="filter-btn" onclick="filterEvents('ongoing', event)">Ongoing</button>
+                        <button class="filter-btn" onclick="filterEvents('past', event)">Past</button>
                     </div>
-                    <div class="events-grid" id="eventsContainer">
-                        <p style="text-align: center; padding: 40px; grid-column: 1/-1;"><i class="fas fa-spinner fa-spin"></i> Loading events from admin panel...</p>
+                    <div class="events-grid">
+                        <div class="event-item upcoming" data-aos="fade-up">
+                            <img src="pictures/deb.jpeg" alt="Debate Competition">
+                            <h3>Debate Championship</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Seminar Hall A</p>
+                            <p><i class="fas fa-calendar"></i> March 10, 2026</p>
+                            <p>National level debate competition with amazing prizes.</p>
+                            <span class="badge upcoming-badge">Upcoming</span>
+                        </div>
+                        <div class="event-item ongoing" data-aos="fade-up">
+                            <img src="pictures/art.jpg" alt="Art Exhibition">
+                            <h3>Art & Design Exhibition</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Art Block</p>
+                            <p><i class="fas fa-calendar"></i> Feb 14 - Feb 28, 2026</p>
+                            <p>Showcase student artworks from various mediums and styles.</p>
+                            <span class="badge ongoing-badge">Ongoing</span>
+                        </div>
+                        <div class="event-item upcoming" data-aos="fade-up">
+                            <img src="pictures/p3.jpeg" alt="Sports Meet">
+                            <h3>Inter-Departmental Sports Meet</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Sports Ground</p>
+                            <p><i class="fas fa-calendar"></i> April 5, 2026</p>
+                            <p>Compete in various sports and win exciting prizes.</p>
+                            <span class="badge upcoming-badge">Upcoming</span>
+                        </div>
+                        <div class="event-item past" data-aos="fade-up">
+                            <img src="pictures/orientation.jpeg" alt="Orientation">
+                            <h3>Freshers Orientation</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Main Campus</p>
+                            <p><i class="fas fa-calendar"></i> August 15, 2025</p>
+                            <p>Welcome ceremony for new batch of students.</p>
+                            <span class="badge past-badge">Past</span>
+                        </div>
+                        <div class="event-item upcoming" data-aos="fade-up">
+                            <img src="pictures/dance.jpgī" alt="Dance Performance">
+                            <h3>Cultural Dance Night</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Auditorium</p>
+                            <p><i class="fas fa-calendar"></i> March 20, 2026</p>
+                            <p>Mesmerizing performances by student dance groups.</p>
+                            <span class="badge upcoming-badge">Upcoming</span>
+                        </div>
+                        <div class="event-item past" data-aos="fade-up">
+                            <img src="pictures/science.jpg" alt="Science Fair">
+                            <h3>Science Innovation Fair</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Science Block</p>
+                            <p><i class="fas fa-calendar"></i> January 30, 2026</p>
+                            <p>Students showcased innovative scientific projects.</p>
+                            <span class="badge past-badge">Past</span>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Clubs -->
+            <!-- Clubs & Communities -->
             <section id="clubs" class="page">
                 <div class="header-banner">
                     <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop" alt="Clubs">
@@ -131,14 +181,55 @@
                     </div>
                 </div>
                 <div class="content">
-                    <div class="filter-buttons" id="club-filters">
-                        <button class="filter-btn active" data-filter="all">All Clubs</button>
-                        <button class="filter-btn" data-filter="upcoming">Upcoming</button>
-                        <button class="filter-btn" data-filter="ongoing">Ongoing</button>
-                        <button class="filter-btn" data-filter="past">Past</button>
-                    </div>
-                    <div class="clubs-grid" id="clubsContainer">
-                        <p style="text-align: center; padding: 40px;">Loading clubs...</p>
+                    <div class="clubs-grid">
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600">
+                            <img src="pics/m.jpg" alt="Music Club">
+                            <h3>🎵 Music Club</h3>
+                            <p><strong>Meeting Time:</strong> Every Wednesday, 5 PM</p>
+                            <p><strong>Venue:</strong> Music Studio</p>
+                            <p>A platform for musicians to perform, collaborate, and celebrate music in all its forms.</p>
+                            <button class="btn-secondary" onclick="alert('Join Music Club - Contact: musicclub@college.edu')">Learn More</button>
+                        </div>
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="100" onclick="showClubCover('dance')" style="cursor: pointer;">
+                            <img src="pics/d.jpg" alt="Dance Club">
+                            <h3>💃 Dance Club</h3>
+                            <p><strong>Meeting Time:</strong> Monday & Thursday, 6 PM</p>
+                            <p><strong>Venue:</strong> Dance Hall</p>
+                            <p>Contemporary, classical, and cultural dance forms for enthusiasts of all levels.</p>
+                            <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Dance Club - Contact: dance@college.edu')">Learn More</button>
+                        </div>
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="200" onclick="showClubCover('literary')" style="cursor: pointer;">
+                            <img src="pics/l.jpg" alt="Literary Club">
+                            <h3>📖 Literary Club</h3>
+                            <p><strong>Meeting Time:</strong> Tuesday & Friday, 4 PM</p>
+                            <p><strong>Venue:</strong> Auditorium</p>
+                            <p>For writers, poets, and literature enthusiasts to share and celebrate the written word.</p>
+                            <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Literary Club - Contact: literary@college.edu')">Learn More</button>
+                        </div>
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="300">
+                            <img src="pics/t.jpg" alt="Tech Club">
+                            <h3>💻 Tech & Innovation Club</h3>
+                            <p><strong>Meeting Time:</strong> Saturday, 2 PM</p>
+                            <p><strong>Venue:</strong> Computer Lab</p>
+                            <p>Cutting-edge technology, coding competitions, and innovative project development.</p>
+                            <button class="btn-secondary" onclick="alert('Join Tech Club - Contact: techclub@college.edu')">Learn More</button>
+                        </div>
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="400" onclick="showClubCover('sports')" style="cursor: pointer;">
+                            <img src="pics/s.jpg" alt="Sports Club">
+                            <h3>⚽ Sports Club</h3>
+                            <p><strong>Meeting Time:</strong> Daily, 6 PM</p>
+                            <p><strong>Venue:</strong> Sports Ground</p>
+                            <p>Various sports activities including cricket, football, volleyball, and badminton.</p>
+                            <button class="btn-secondary" onclick="event.stopPropagation(); alert('Join Sports Club - Contact: sports@college.edu')">Learn More</button>
+                        </div>
+                        <div class="club-card" data-aos="flip-left" data-aos-duration="600" data-aos-delay="500">
+                            <img src="pics/cl.jpg" alt="Cultural Club">
+                            <h3>🌍 Cultural Club</h3>
+                            <p><strong>Meeting Time:</strong> Sunday, 3 PM</p>
+                            <p><strong>Venue:</strong> Cultural Center</p>
+                            <p>Celebrating diverse cultures through festivals, shows, and cultural exchanges.</p>
+                            <button class="btn-secondary" onclick="alert('Join Cultural Club - Contact: cultural@college.edu')">Learn More</button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -146,7 +237,7 @@
             <!-- Five Fold Education -->
             <section id="education" class="page">
                 <div class="header-banner">
-                    <img src="pictures/gallery.jpeg" alt="Education">
+                    <img src="pictures/p2.jpeg" alt="Education">
                     <div class="banner-overlay">
                         <h1>Five Fold Education</h1>
                         <p>Holistic development through diverse learning pillars</p>
@@ -155,50 +246,51 @@
                 <div class="content">
                     <div class="education-grid">
                         <div class="education-card" data-aos="zoom-in" data-aos-delay="0">
-                            <div class="education-icon"></div>
+                            <div class="education-icon">🎨</div>
                             <h3>Aesthetic Education</h3>
                             <p>Cultivating artistic sensibilities through visual arts, music, dance, and creative expression programs.</p>
                             <ul>
-                                <li>Music</li>
-                                <li>Dance</li>
-                                <li>Painting</li>
+                                <li>Art workshops and exhibitions</li>
+                                <li>Music and dance programs</li>
+                                <li>Creative design courses</li>
                                 <li>Photography classes</li>
                             </ul>
                         </div>
                         <div class="education-card" data-aos="zoom-in" data-aos-delay="100">
-                            <div class="education-icon"></div>
+                            <div class="education-icon">💪</div>
                             <h3>Physical Education</h3>
                             <p>Building strong bodies and healthy habits through sports, fitness, and wellness programs.</p>
                             <ul>
-                                <li>Horse Riding</li>
-                                <li>Yoga classes</li>
+                                <li>Sports training and coaching</li>
+                                <li>Fitness and yoga classes</li>
                                 <li>Inter-departmental competitions</li>
-                                <li>Basketball</li>
+                                <li>Wellness seminars</li>
                             </ul>
                         </div>
                         <div class="education-card" data-aos="zoom-in" data-aos-delay="200">
-                            <div class="education-icon"></div>
+                            <div class="education-icon">❤️</div>
                             <h3>Moral Education</h3>
                             <p>Developing character and ethical values through seminars, motivational talks, and volunteering.</p>
                             <ul>
                                 <li>Ethics and values seminars</li>
+                                <li>Community service programs</li>
                                 <li>Leadership workshops</li>
                                 <li>Character development classes</li>
                             </ul>
                         </div>
                         <div class="education-card" data-aos="zoom-in" data-aos-delay="300">
-                            <div class="education-icon"></div>
+                            <div class="education-icon">🔬</div>
                             <h3>Practical Education</h3>
                             <p>Hands-on learning through internships, projects, lab work, and industry collaborations.</p>
                             <ul>
-                                <li>Sanganeri Painting</li>
-                                <li>Dyeing</li>
-                                <li>Batik</li>
-                                <li>Tailoring</li>
+                                <li>Internship programs</li>
+                                <li>Project-based learning</li>
+                                <li>Laboratory work</li>
+                                <li>Industry partnerships</li>
                             </ul>
                         </div>
                         <div class="education-card" data-aos="zoom-in" data-aos-delay="400">
-                            <div class="education-icon"></div>
+                            <div class="education-icon">🧠</div>
                             <h3>Intellectual Education</h3>
                             <p>Fostering critical thinking and academic excellence through seminars, research, and knowledge sessions.</p>
                             <ul>
@@ -222,14 +314,72 @@
                     </div>
                 </div>
                 <div class="content">
-                    <div class="filter-buttons" id="workshop-filters">
-                        <button class="filter-btn active" data-filter="all">All Workshops</button>
-                        <button class="filter-btn" data-filter="upcoming">Upcoming</button>
-                        <button class="filter-btn" data-filter="ongoing">Ongoing</button>
-                        <button class="filter-btn" data-filter="past">Past</button>
-                    </div>
-                    <div class="workshops-list" id="workshopsContainer">
-                        <p style="text-align: center; padding: 40px;">Loading workshops...</p>
+                    <div class="workshops-list">
+                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="0">
+                            <div class="workshop-header">
+                                <h3>Web Development Bootcamp</h3>
+                                <span class="badge upcoming-badge">Upcoming</span>
+                            </div>
+                            <div class="workshop-details">
+                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> March 5-9, 2026</p>
+                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> 2:00 PM - 5:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Computer Lab 1</p>
+                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> Prof. Rajesh Kumar</p>
+                                <p><strong>Description:</strong> Learn modern web development with HTML, CSS, JavaScript, and React.</p>
+                            </div>
+                        </div>
+                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="100">
+                            <div class="workshop-header">
+                                <h3>Data Science Fundamentals</h3>
+                                <span class="badge ongoing-badge">Ongoing</span>
+                            </div>
+                            <div class="workshop-details">
+                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> Feb 15 - Mar 15, 2026</p>
+                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> 3:30 PM - 5:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Data Lab</p>
+                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> Dr. Priya Sharma</p>
+                                <p><strong>Description:</strong> Master Python, Data analysis, visualization, and machine learning basics.</p>
+                            </div>
+                        </div>
+                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="200">
+                            <div class="workshop-header">
+                                <h3>Digital Marketing Masterclass</h3>
+                                <span class="badge upcoming-badge">Upcoming</span>
+                            </div>
+                            <div class="workshop-details">
+                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> March 20-24, 2026</p>
+                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> 10:00 AM - 12:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Seminar Hall B</p>
+                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> Mr. Vikram Singh</p>
+                                <p><strong>Description:</strong> Social media marketing, SEO, content strategy, and brand building techniques.</p>
+                            </div>
+                        </div>
+                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="300">
+                            <div class="workshop-header">
+                                <h3>AI and Machine Learning</h3>
+                                <span class="badge upcoming-badge">Upcoming</span>
+                            </div>
+                            <div class="workshop-details">
+                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> April 1-12, 2026</p>
+                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> 1:00 PM - 4:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Tech Lab</p>
+                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> Prof. Arun Patel</p>
+                                <p><strong>Description:</strong> Introduction to AI, neural networks, deep learning, and practical ML projects.</p>
+                            </div>
+                        </div>
+                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="400">
+                            <div class="workshop-header">
+                                <h3>Creative Writing Workshop</h3>
+                                <span class="badge upcoming-badge">Upcoming</span>
+                            </div>
+                            <div class="workshop-details">
+                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> February 21-28, 2026</p>
+                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> 4:00 PM - 6:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Literary Hall</p>
+                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> Ms. Anjali Verma</p>
+                                <p><strong>Description:</strong> Fiction writing, poetry, storytelling, and publishing techniques for aspiring writers.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -315,7 +465,7 @@
                 <div class="content">
                     <div class="about-container">
                         <div class="about-section">
-                            <h2>About Banasthali Vidyapith</h2>
+                            <h2>📜 About Banasthali Vidyapith</h2>
                             <p>
                                 <strong>Banasthali Vidyapith</strong>, established in 1935, is one of India's premier women's educational institutions dedicated to fostering excellence in academics, character formation, and holistic development. With a rich legacy spanning nearly 90 years, our institution has empowered thousands of women to become leaders, educators, entrepreneurs, and changemakers in society. The college is committed to providing world-class education with traditional Indian values and modern pedagogical approaches.
                             </p>
@@ -324,19 +474,19 @@
                             </p>
                         </div>
                         <div class="about-section">
-                            <h2> Our Vision</h2>
+                            <h2>🎯 Our Vision</h2>
                             <p>
                                 To be a globally recognized institution of excellence in women's education that empowers students with knowledge, values, and skills to lead sustainable development and contribute to societal progress. We envision our graduates as confident, compassionate, and capable leaders who uphold integrity and excellence in all endeavors.
                             </p>
                         </div>
                         <div class="about-section">
-                            <h2>Our Mission</h2>
+                            <h2>✨ Our Mission</h2>
                             <p>
                                 To provide comprehensive, inclusive, and quality education that integrates academic rigor with character development. To nurture intellectual growth, critical thinking, and practical skills while instilling values of social responsibility, environmental consciousness, and gender sensitivity. Our mission is to prepare women leaders who champion positive change and contribute meaningfully to nation-building and global welfare.
                             </p>
                         </div>
                         <div class="about-section">
-                            <h2>By The Numbers</h2>
+                            <h2>📊 By The Numbers</h2>
                             <div class="stats-grid">
                                 <div class="stat">
                                     <h3>8000+</h3>
@@ -357,7 +507,7 @@
                             </div>
                         </div>
                         <div class="about-section">
-                            <h2>Campus Facilities at Banasthali</h2>
+                            <h2>🏫 Campus Facilities at Banasthali</h2>
                             <ul>
                                 <li>World-class library with extensive digital and physical resources</li>
                                 <li>Advanced laboratories for science and engineering disciplines</li>
@@ -372,7 +522,7 @@
                             </ul>
                         </div>
                         <div class="about-section">
-                            <h2>Student Life at Banasthali</h2>
+                            <h2>👩‍🎓 Student Life at Banasthali</h2>
                             <p>
                                 Banasthali believes in nurturing all-around development. Our vibrant student community is enriched through 25+ clubs and societies, regular seminars by industry experts, inter-college sports programs, cultural festivals, and community engagement initiatives. Students are encouraged to pursue research projects, take up leadership roles, participate in social service, and develop entrepreneurial ventures. The college fosters an inclusive, supportive environment where every student can discover her potential and contribute to meaningful social change.
                             </p>
@@ -443,43 +593,6 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Administrator Dashboard -->
-            <section id="admin" class="page">
-                <div class="header-banner">
-                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=400&fit=crop" alt="Admin">
-                    <div class="banner-overlay">
-                        <h1>Administrator Dashboard</h1>
-                        <p>Manage contact submissions</p>
-                    </div>
-                </div>
-                <div class="content">
-                    <div class="admin-toolbar">
-                        <button class="btn-secondary" onclick="loadAdminMessages()">Refresh Messages</button>
-                        <button class="btn-secondary" onclick="clearAdminToken()">Clear Admin Token</button>
-                    </div>
-                    <div id="adminStatus" class="admin-status">Admin token required to view messages.</div>
-                    <div class="admin-table-wrapper">
-                        <table class="admin-table">
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Phone</th>
-                                    <th>Subject</th>
-                                    <th>Message</th>
-                                </tr>
-                            </thead>
-                            <tbody id="adminMessagesBody">
-                                <tr>
-                                    <td colspan="6">No messages loaded yet.</td>
-                                </tr>
-                            </tbody>
-                        </table>
                     </div>
                 </div>
             </section>
@@ -566,208 +679,6 @@
     </div>
 
                     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-                    
-                    <!-- Firebase SDK -->
-                    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-                    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-                    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-analytics-compat.js"></script>
-                    
-                    <!-- Firebase Configuration & Contact Form Integration -->
-                    <script>
-                        // Firebase Configuration
-                        const firebaseConfig = {
-                            apiKey: "AIzaSyAOKFbg53nYPrvzwE4LVNjHYsJAVxZHXU0",
-                            authDomain: "navchetan-4cca4.firebaseapp.com",
-                            projectId: "navchetan-4cca4",
-                            storageBucket: "navchetan-4cca4.firebasestorage.app",
-                            messagingSenderId: "53039520359",
-                            appId: "1:53039520359:web:f54b1e380697d9fdf992c2",
-                            measurementId: "G-DV3B808Q09"
-                        };
-
-                        // Initialize Firebase
-                        firebase.initializeApp(firebaseConfig);
-                        const db = firebase.firestore();
-                        firebase.analytics();
-
-                        // Contact Form Integration
-                        document.addEventListener('DOMContentLoaded', function() {
-                            const contactForm = document.getElementById('contactForm');
-                            
-                            if (contactForm) {
-                                contactForm.addEventListener('submit', async function(e) {
-                                    e.preventDefault();
-                                    
-                                    const submitButton = contactForm.querySelector('button[type="submit"]');
-                                    const originalText = submitButton.textContent;
-                                    submitButton.textContent = 'Sending...';
-                                    submitButton.disabled = true;
-                                    
-                                    const formData = {
-                                        name: document.getElementById('name').value.trim(),
-                                        email: document.getElementById('cemail').value.trim(),
-                                        phone: document.getElementById('phone').value.trim(),
-                                        subject: document.getElementById('subject').value.trim(),
-                                        message: document.getElementById('message').value.trim(),
-                                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                                        source: 'contact'
-                                    };
-                                    
-                                    try {
-                                        await db.collection('contactMessages').add(formData);
-                                        alert('✅ Message sent successfully! We will get back to you soon.');
-                                        contactForm.reset();
-                                    } catch (error) {
-                                        console.error('Error sending message:', error);
-                                        alert('❌ Failed to send message. Please try again.');
-                                    } finally {
-                                        submitButton.textContent = originalText;
-                                        submitButton.disabled = false;
-                                    }
-                                });
-                            }
-                            
-                            // Events, Workshops, and Gallery are now loaded via REST API in script.js
-                            // when user navigates to those pages
-                        });
-                        
-                        // Load and display events from Firebase
-                        async function loadEventsFromFirebase() {
-                            const eventsGrid = document.querySelector('#events .events-grid');
-                            if (!eventsGrid) return;
-                            
-                            try {
-                                const snapshot = await db.collection('events').get();
-                                
-                                if (snapshot.empty) {
-                                    eventsGrid.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">No events available at the moment. Check back soon!</p>';
-                                    return;
-                                }
-                                
-                                let eventsHTML = '';
-                                snapshot.forEach(doc => {
-                                    const event = doc.data();
-                                    const statusClass = (event.status || 'upcoming').toLowerCase();
-                                    const badgeClass = statusClass === 'ongoing' ? 'ongoing-badge' : statusClass === 'past' ? 'past-badge' : 'upcoming-badge';
-                                    
-                                    eventsHTML += `
-                                        <div class="event-item ${statusClass}" data-aos="fade-up">
-                                            <img src="${event.imageUrl || 'pictures/events.jpeg'}" alt="${event.title}" onerror="this.src='pictures/events.jpeg'">
-                                            <h3>${event.title}</h3>
-                                            <p><i class="fas fa-map-marker-alt"></i> ${event.location}</p>
-                                            <p><i class="fas fa-calendar"></i> ${event.date}</p>
-                                            <p>${event.description}</p>
-                                            <span class="badge ${badgeClass}">${event.status || 'Upcoming'}</span>
-                                        </div>
-                                    `;
-                                });
-                                
-                                eventsGrid.innerHTML = eventsHTML;
-                                
-                                // Reinitialize AOS for new elements
-                                if (typeof AOS !== 'undefined') {
-                                    AOS.refresh();
-                                }
-                            } catch (error) {
-                                console.error('Error loading events:', error);
-                                eventsGrid.innerHTML = '<p style="text-align: center; color: #e74c3c; padding: 40px;">Failed to load events. Please try again later.</p>';
-                            }
-                        }
-                        
-                        // Load and display workshops from Firebase
-                        async function loadWorkshopsFromFirebase() {
-                            const workshopsContainer = document.querySelector('#workshops .workshops-list');
-                            if (!workshopsContainer) return;
-                            
-                            try {
-                                const snapshot = await db.collection('workshops').get();
-                                
-                                if (snapshot.empty) {
-                                    workshopsContainer.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">No workshops available at the moment. Check back soon!</p>';
-                                    return;
-                                }
-                                
-                                let workshopsHTML = '';
-                                let delay = 0;
-                                snapshot.forEach(doc => {
-                                    const workshop = doc.data();
-                                    const statusClass = (workshop.status || 'upcoming').toLowerCase();
-                                    const badgeClass = statusClass === 'ongoing' ? 'ongoing-badge' : statusClass === 'completed' ? 'past-badge' : 'upcoming-badge';
-                                    
-                                    workshopsHTML += `
-                                        <div class="workshop-card" data-aos="fade-right" data-aos-delay="${delay}">
-                                            ${workshop.imageUrl ? `<img src="${workshop.imageUrl}" alt="${workshop.title}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" onerror="this.style.display='none'">` : ''}
-                                            <div class="workshop-header">
-                                                <h3>${workshop.title}</h3>
-                                                <span class="badge ${badgeClass}">${workshop.status || 'Upcoming'}</span>
-                                            </div>
-                                            <div class="workshop-details">
-                                                <p><i class="fas fa-calendar"></i> <strong>Date:</strong> ${workshop.date}</p>
-                                                <p><i class="fas fa-clock"></i> <strong>Time:</strong> ${workshop.time}</p>
-                                                <p><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> ${workshop.venue}</p>
-                                                <p><i class="fas fa-user"></i> <strong>Instructor:</strong> ${workshop.instructor}</p>
-                                                <p><strong>Description:</strong> ${workshop.description}</p>
-                                            </div>
-                                        </div>
-                                    `;
-                                    delay += 100;
-                                });
-                                
-                                workshopsContainer.innerHTML = workshopsHTML;
-                                
-                                // Reinitialize AOS for new elements
-                                if (typeof AOS !== 'undefined') {
-                                    AOS.refresh();
-                                }
-                            } catch (error) {
-                                console.error('Error loading workshops:', error);
-                                workshopsContainer.innerHTML = '<p style="text-align: center; color: #e74c3c; padding: 40px;">Failed to load workshops. Please try again later.</p>';
-                            }
-                        }
-                        
-                        // Load and display gallery from Firebase
-                        async function loadGalleryFromFirebase() {
-                            const galleryContainer = document.querySelector('#gallery .gallery-grid');
-                            if (!galleryContainer) return;
-                            
-                            try {
-                                const snapshot = await db.collection('gallery').get();
-                                
-                                if (snapshot.empty) {
-                                    galleryContainer.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">No gallery items available at the moment. Check back soon!</p>';
-                                    return;
-                                }
-                                
-                                let galleryHTML = '';
-                                let delay = 0;
-                                snapshot.forEach(doc => {
-                                    const item = doc.data();
-                                    
-                                    galleryHTML += `
-                                        <div class="gallery-item" data-aos="zoom-in" data-aos-delay="${delay}">
-                                            <img src="${item.imageUrl || 'images/c0.jpeg'}" alt="${item.title}" onerror="this.src='images/c0.jpeg'">
-                                            <div class="gallery-overlay">
-                                                <p><strong>${item.title}</strong></p>
-                                                <p style="font-size: 12px; margin-top: 5px;">${item.description}</p>
-                                            </div>
-                                        </div>
-                                    `;
-                                    delay += 50;
-                                });
-                                
-                                galleryContainer.innerHTML = galleryHTML;
-                                
-                                // Reinitialize AOS for new elements
-                                if (typeof AOS !== 'undefined') {
-                                    AOS.refresh();
-                                }
-                            } catch (error) {
-                                console.error('Error loading gallery:', error);
-                                galleryContainer.innerHTML = '<p style="text-align: center; color: #e74c3c; padding: 40px;">Failed to load gallery. Please try again later.</p>';
-                            }
-                        }
-                    </script>
-                    
                     <script src="script.js"></script>
 </body>
 </html>

@@ -102,29 +102,6 @@ const initDB = () => {
                 )
             `);
 
-            // Admin users table
-            db.run(`
-                CREATE TABLE IF NOT EXISTS admins (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    email TEXT UNIQUE NOT NULL,
-                    is_active INTEGER DEFAULT 1,
-                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-                )
-            `);
-
-            // OTP table for admin authentication
-            db.run(`
-                CREATE TABLE IF NOT EXISTS admin_otp (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    email TEXT NOT NULL,
-                    otp TEXT NOT NULL,
-                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-                    expires_at DATETIME NOT NULL,
-                    is_used INTEGER DEFAULT 0,
-                    FOREIGN KEY(email) REFERENCES admins(email)
-                )
-            `);
-
             // Contact messages table
             db.run(`
                 CREATE TABLE IF NOT EXISTS contact_messages (
@@ -229,12 +206,6 @@ const seedSampleData = () => {
             db.run(
                 'INSERT OR IGNORE INTO users (email, roll_number, password, full_name, department) VALUES (?, ?, ?, ?, ?)',
                 ['student@college.com', 'CS0001', hashedPassword, 'John Doe', 'Computer Science']
-            );
-
-            // Add sample admin
-            db.run(
-                'INSERT OR IGNORE INTO admins (email, is_active) VALUES (?, ?)',
-                ['admin@college.com', 1]
             );
 
             console.log('✅ Sample data seeded');
